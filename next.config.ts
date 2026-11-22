@@ -1,8 +1,11 @@
 import type { NextConfig } from "next";
 
+import withMarkdoc from "@markdoc/next.js";
+
 const nextConfig: NextConfig = {
   /* config options here */
   reactCompiler: true,
+  pageExtensions: ["js", "jsx", "ts", "tsx", "md", "mdoc"],
   turbopack: {
     rules: {
       "*.css": {
@@ -13,4 +16,7 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+export default withMarkdoc({
+  schemaPath: "./markdoc",
+  nextjsExports: ["metadata", "revalidate", "dynamic", "runtime"],
+})(nextConfig);
