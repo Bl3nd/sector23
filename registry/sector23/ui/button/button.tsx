@@ -4,7 +4,9 @@ import { Button as BaseButton } from "@base-ui/react";
 
 import { mergeClassName } from "@/lib/merge-tv";
 
-import { button, type ButtonVariantProps } from "./button.styles";
+import type { ButtonVariantProps } from "./button.styles";
+
+import { button } from "./button.styles";
 
 type ButtonProps = BaseButton.Props & ButtonVariantProps;
 

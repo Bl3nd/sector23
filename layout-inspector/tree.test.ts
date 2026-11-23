@@ -1,8 +1,9 @@
 import { expect, test } from "bun:test";
 
 import type { Rect } from "./geometry";
+import type { LayoutBox, Scope } from "./tree";
 
-import { refine, siblingRects, type LayoutBox, type Scope } from "./tree";
+import { refine, siblingRects } from "./tree";
 
 function rect(x: number, y: number, width: number, height: number): Rect {
   return { x, y, width, height };

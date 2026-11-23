@@ -1,4 +1,6 @@
-import { twMerge, type ClassNameValue } from "tailwind-variants";
+import type { ClassNameValue } from "tailwind-variants";
+
+import { twMerge } from "tailwind-variants";
 
 type VariantClassName = ClassNameValue;
 type ClassNameType<State> = ((state: State) => string | undefined) | undefined;

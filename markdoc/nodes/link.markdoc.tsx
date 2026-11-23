@@ -1,7 +1,7 @@
+import type { Node, Config } from "@markdoc/markdoc";
 import type { ReactNode } from "react";
 
 import { nodes as defaultNodes, Tag } from "@markdoc/markdoc";
-import { type Node, type Config } from "@markdoc/markdoc";
 import { ExternalLink } from "lucide-react";
 
 export const link = {

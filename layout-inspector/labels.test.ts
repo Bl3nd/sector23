@@ -1,8 +1,9 @@
 import { expect, test } from "bun:test";
 
 import type { Point } from "./geometry";
+import type { LabelMark, PlacedLabel } from "./labels";
 
-import { placeLabels, type LabelMark, type PlacedLabel } from "./labels";
+import { placeLabels } from "./labels";
 
 const button = { x: 200, y: 180, width: 96, height: 36 };
 
