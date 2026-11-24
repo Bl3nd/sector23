@@ -11,7 +11,13 @@ import { button } from "./button.styles";
 type ButtonProps = BaseButton.Props & ButtonVariantProps;
 
 function Button({ variant, size, className, ...props }: ButtonProps) {
-  return <BaseButton className={mergeClassName(button({ variant, size }), className)} {...props} />;
+  return (
+    <BaseButton
+      data-slot="button"
+      className={mergeClassName(button({ variant, size }), className)}
+      {...props}
+    />
+  );
 }
 
 export { Button };
