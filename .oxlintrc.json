@@ -9,9 +9,7 @@
   },
   "rules": {
     "typescript/consistent-type-exports": "warn",
-    "typescript/consistent-type-imports": [
-      "warn", {"fixStyle": "separate-type-imports"}
-    ]
+    "typescript/consistent-type-imports": ["warn", { "fixStyle": "separate-type-imports" }]
   },
   "env": {
     "builtin": true

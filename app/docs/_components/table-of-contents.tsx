@@ -1,42 +1,27 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
-interface TocItem {
+export interface TocItem {
   id: string;
   title: string;
   level: 2 | 3 | 4;
 }
 
-export function TableOfContents() {
-  const pathname = usePathname();
-  const [items, setItems] = useState<TocItem[]>([]);
-  const [activeId, setActiveId] = useState<string>("");
+interface TableOfContentsProps {
+  items: TocItem[];
+}
+
+export function TableOfContents({ items }: TableOfContentsProps) {
+  const [activeId, setActiveId] = useState<string>(() => items[0]?.id ?? "");
 
   useEffect(() => {
-    const container = document.getElementById("docs-content");
-    if (!container) {
-      setItems([]);
-      setActiveId("");
-      return;
-    }
+    if (items.length === 0) return;
 
-    const headingElements = Array.from(
-      container.querySelectorAll<HTMLHeadingElement>("h2[id], h3[id], h4[id]"),
-    );
-
-    const nextItems: TocItem[] = headingElements
-      .map((el) => ({
-        id: el.id,
-        title: el.textContent?.trim() ?? "",
-        level: (el.tagName === "H3" ? 3 : el.tagName === "H4" ? 4 : 2) as 2 | 3 | 4,
-      }))
-      .filter((item) => item.id && item.title);
-
-    setItems(nextItems);
-    setActiveId(nextItems[0]?.id ?? "");
+    const headingElements = items
+      .map((item) => document.getElementById(item.id))
+      .filter((el): el is HTMLElement => el !== null);
 
     if (headingElements.length === 0) return;
 
@@ -62,7 +47,11 @@ export function TableOfContents() {
     return () => {
       observer.disconnect();
     };
-  }, [pathname]);
+  }, [items]);
+
+  const currentActiveId = items.some((item) => item.id === activeId)
+    ? activeId
+    : (items[0]?.id ?? "");
 
   return (
     <aside aria-label="Table of contents" className="hidden w-56 shrink-0 lg:block">
@@ -73,7 +62,7 @@ export function TableOfContents() {
           </p>
           <ul className="space-y-1 border-l border-border text-sm">
             {items.map((item) => {
-              const isActive = activeId === item.id;
+              const isActive = currentActiveId === item.id;
               return (
                 <li key={item.id}>
                   <Link

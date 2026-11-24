@@ -19,6 +19,8 @@ function MarkdocLink({ href, children }: { href: string; children: ReactNode }) 
   return (
     <a
       href={href}
+      target="_blank"
+      rel="noopener noreferrer"
       className="inline-flex items-center gap-1 rounded-sm border border-transparent text-sm font-medium text-primary outline-none hover:underline focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/40"
     >
       {children} <ExternalLink className="size-3" />
