@@ -38,7 +38,7 @@ export async function Demo({ component, name }: DemoProps) {
   const DemoComponent = await resolveDemo(component, name);
 
   return (
-    <div className="my-6 flex min-h-48 w-full items-center justify-center rounded-lg border border-border bg-card p-6 shadow-xs sm:p-10">
+    <div className="my-6 flex min-h-48 w-full items-center justify-center rounded-lg border border-border p-6 shadow-xs sm:p-10">
       {DemoComponent ? (
         <DemoComponent />
       ) : (
