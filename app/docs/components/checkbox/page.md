@@ -39,14 +39,6 @@ import { Checkbox, CheckboxIndicator } from "@/components/ui/checkbox";
 
 {% demo name="CheckboxIndeterminate" /%}
 
-## API Reference
-
-### Checkbox
-
-| Prop   | Type                                 | Default    |
-| ------ | ------------------------------------ | ---------- |
-| `size` | `"small"` \| `"medium"` \| `"large"` | `"medium"` |
-
 ## Credits
 
 ### Base UI

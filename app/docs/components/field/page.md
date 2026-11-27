@@ -26,10 +26,10 @@ import {
 ```
 
 ```tsx
-<Field className="w-56">
+<Field>
   <FieldLabel>Name</FieldLabel>
-  <FieldControl required placeholder="John Doe" />
-  <FieldError match="valueMissing">Name is required</FieldError>
+  <FieldControl placeholder="John Doe" />
+  <FieldError>Name is required</FieldError>
   <FieldDescription>Enter your name</FieldDescription>
 </Field>
 ```

@@ -22,7 +22,7 @@ import { Label } from "@/components/ui/label";
 ```
 
 ```tsx
-<Label className="flex flex-col gap-1.5">...</Label>
+<Label className="flex flex-col gap-1.5">Label</Label>
 ```
 
 ## Examples

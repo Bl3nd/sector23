@@ -22,7 +22,6 @@ import { Fieldset, FieldsetLegend } from "@/components/ui/fieldset";
 ```tsx
 <Fieldset>
   <FieldsetLegend>Details</FieldsetLegend>
-  ...
 </Fieldset>
 ```
 

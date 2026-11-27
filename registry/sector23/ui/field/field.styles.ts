@@ -7,7 +7,7 @@ const field = tv({
     root: "flex flex-col gap-1.5",
     label: [
       "text-sm font-medium text-foreground",
-      "has-data-[slot=checkbox]:flex has-data-[slot=checkbox]:items-center has-data-[slot=checkbox]:gap-1.5",
+      "has-[[data-slot=checkbox],[data-slot=radio]]:flex has-[[data-slot=checkbox],[data-slot=radio]]:items-center has-[[data-slot=checkbox],[data-slot=radio]]:gap-1.5",
     ],
     control: [
       "inline-flex w-full min-w-0 items-center rounded-md border border-input font-normal text-foreground shadow-md transition-[color,background-color,border-color,box-shadow,opacity] duration-150 ease-default outline-none",
