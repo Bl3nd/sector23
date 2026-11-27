@@ -27,22 +27,6 @@ import { Checkbox, CheckboxIndicator } from "@/components/ui/checkbox";
 
 ## Examples
 
-### Sizes
-
-#### Small
-
-{% demo name="CheckboxSmall" /%}
-
-#### Medium
-
-`medium` is set as default so it does not need to be explicitly set.
-
-{% demo name="CheckboxMedium" /%}
-
-#### Large
-
-{% demo name="CheckboxLarge" /%}
-
 ### Disabled
 
 {% demo name="CheckboxDisabled" /%}
