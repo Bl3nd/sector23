@@ -57,9 +57,9 @@ To see the invalid state in action, this input is set as `required` so you need 
 
 ### Input
 
-| Prop   | Type                                 | Default  |
-| ------ | ------------------------------------ | -------- |
-| `size` | `"small"` \| `"medium"` \| `"large"` | `medium` |
+| Prop   | Type                                 | Default    |
+| ------ | ------------------------------------ | ---------- |
+| `size` | `"small"` \| `"medium"` \| `"large"` | `"medium"` |
 
 ## Credits
 

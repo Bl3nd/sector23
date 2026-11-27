@@ -7,6 +7,8 @@ nextjs:
 
 # Fieldset
 
+A group of related form controls under a shared legend.
+
 {% demo name="FieldsetDefault" /%}
 
 ## Installation

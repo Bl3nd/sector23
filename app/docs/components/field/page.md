@@ -68,9 +68,9 @@ _Note:_ On any mobile device, the input text uses the same text size as `large` 
 
 ### Field
 
-| Prop   | Type                                 | Default  |
-| ------ | ------------------------------------ | -------- |
-| `size` | `"small"` \| `"medium"` \| `"large"` | `medium` |
+| Prop   | Type                                 | Default    |
+| ------ | ------------------------------------ | ---------- |
+| `size` | `"small"` \| `"medium"` \| `"large"` | `"medium"` |
 
 ## Credits
 
