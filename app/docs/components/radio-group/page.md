@@ -45,4 +45,4 @@ _Note:_ This example disables the whole group.
 
 ### Base UI
 
-To view the full API reference and more information about the `Radio Group` component, please visit [Base UI Radio Group](https://base-ui.com/react/components/radio-group).
+To view the full API reference and more information about the `RadioGroup` component, please visit [Base UI Radio Group](https://base-ui.com/react/components/radio-group).
