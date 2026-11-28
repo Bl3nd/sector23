@@ -4,7 +4,7 @@ const radioGroup = tv({
   slots: {
     group: "flex flex-col gap-1.5",
     root: [
-      "inline-flex size-4.5 items-center justify-center rounded-full border shadow-sm transition-[background-color,border-color,box-shadow,opacity] duration-150 ease-default outline-none",
+      "flex size-4.5 items-center justify-center rounded-full border shadow-sm transition-[background-color,border-color,box-shadow,opacity] duration-150 ease-default outline-none",
       "focus-visible:ring-3 focus-visible:ring-ring/40",
       "data-checked:bg-primary",
       "data-disabled:opacity-50",

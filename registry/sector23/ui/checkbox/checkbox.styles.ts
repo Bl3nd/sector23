@@ -3,7 +3,7 @@ import { tv } from "tailwind-variants";
 const checkbox = tv({
   slots: {
     root: [
-      "inline-flex size-4.5 shrink-0 items-center justify-center rounded-sm border shadow-sm transition-[color,background-color,border-color,box-shadow,opacity] duration-150 ease-default outline-none",
+      "flex size-4.5 shrink-0 items-center justify-center rounded-sm border shadow-sm transition-[color,background-color,border-color,box-shadow,opacity] duration-150 ease-default outline-none",
       "focus-visible:ring-3 focus-visible:ring-ring/40",
       "data-checked:bg-primary data-checked:text-primary-foreground",
       "data-disabled:opacity-50",
