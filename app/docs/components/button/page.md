@@ -96,7 +96,7 @@ When a `Button` has a loading state, ensure you follow this basic pattern to kee
 | `variant` | `"primary"` \| `"secondary"` \| `"destructive"` \| `"outline"` \| `"ghost"`                 | `"primary"` |
 | `size`    | `"small"` \| `"medium"` \| `"large"` \| `"icon-small"` \| `"icon-medium"` \| `"icon-large"` | `"medium"`  |
 
-When using an icon with text, do not forget to put `data-inline="start"` or `data-inline="end"` on the icons element to get the correct padding for optically equal spacing from the edges.
+When using an icon with text, do not forget to put `data-inline="start"` or `data-inline="end"` on the icon element to get the correct padding for optically equal spacing from the edges.
 
 ## Credits
 
