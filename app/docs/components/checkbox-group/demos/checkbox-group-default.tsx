@@ -1,5 +1,3 @@
-"use client";
-
 import { useId } from "react";
 
 import { Checkbox, CheckboxIndicator } from "@/registry/sector23/ui/checkbox";

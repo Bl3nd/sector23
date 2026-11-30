@@ -1,5 +1,3 @@
-"use client";
-
 import { useId } from "react";
 
 import { Label } from "@/registry/sector23/ui/label";
