@@ -50,7 +50,7 @@ const OTP_LENGTH = 6;
 
 ### More examples
 
-[Base UI](https://base-ui.com/react/components/otp-field#examples) has more examples such as a masked values, alphanumeric validation and custom normalization.
+[Base UI](https://base-ui.com/react/components/otp-field#examples) has more examples such as masked values, alphanumeric validation and custom normalization.
 
 ## Credits
 
