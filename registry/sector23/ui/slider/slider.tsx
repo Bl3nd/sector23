@@ -19,12 +19,17 @@ function useSlider() {
   return useContext(SliderContext);
 }
 
-type SliderProps = BaseSlider.Root.Props;
+type SliderProps<Value extends number | readonly number[]> = BaseSlider.Root.Props<Value>;
 
-function Slider({ size, className, children, ...props }: SliderProps & SliderVariantProps) {
+function Slider<Value extends number | readonly number[]>({
+  size,
+  className,
+  children,
+  ...props
+}: SliderProps<Value> & SliderVariantProps) {
   return (
     <SliderContext.Provider value={{ size }}>
-      <BaseSlider.Root
+      <BaseSlider.Root<Value>
         data-slot="slider"
         className={mergeClassName(slider().root(), className)}
         {...props}
