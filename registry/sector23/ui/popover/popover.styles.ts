@@ -23,7 +23,7 @@ const popover = tv({
       "data-starting-style:scale-95 data-starting-style:opacity-0",
     ],
     arrow: [
-      "relative block h-1.5 w-3 overflow-clip",
+      "relative block h-1.5 w-3 overflow-clip transition-[left] duration-150 ease-emphasized",
       "before:absolute before:bottom-0 before:left-1/2 before:h-[calc(6px*sqrt(2))] before:w-[calc(6px*sqrt(2))] before:transform-[translate(-50%,50%)_rotate(45deg)] before:border before:border-border before:bg-popover before:will-change-transform before:content-['']",
       "data-[side=bottom]:-top-1.5",
       "data-[side=inline-end]:-inset-s-2.25 data-[side=inline-end]:-rotate-90",
@@ -36,8 +36,8 @@ const popover = tv({
     description: "text-sm leading-tight text-muted-foreground",
     close: "",
     viewport: [
-      "relative size-full overflow-clip p-3",
-      "**:data-current:w-[calc(var(--popup-width)-1.5rem)]",
+      "relative size-full overflow-clip p-(--viewport-padding) [--viewport-padding:0.75rem]",
+      "**:data-current:w-[calc(var(--popup-width)-2*var(--viewport-padding))]",
       "data-instant:duration-0",
       "**:data-previous:truncate",
       "data-[activation-direction~=down]:[&_[data-current][data-starting-style]]:-translate-y-1/2 data-[activation-direction~=down]:[&_[data-current][data-starting-style]]:opacity-0",
