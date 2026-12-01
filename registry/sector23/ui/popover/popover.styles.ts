@@ -37,7 +37,9 @@ const popover = tv({
     close: "",
     viewport: [
       "relative size-full overflow-clip p-3",
-      "**:data-current:w-[calc(var(--popup-width)-1.5rem)] **:data-previous:truncate",
+      "**:data-current:w-[calc(var(--popup-width)-1.5rem)]",
+      "data-instant:duration-0",
+      "**:data-previous:truncate",
       "data-[activation-direction~=down]:[&_[data-current][data-starting-style]]:-translate-y-1/2 data-[activation-direction~=down]:[&_[data-current][data-starting-style]]:opacity-0",
       "data-[activation-direction~=left]:[&_[data-current][data-starting-style]]:-translate-x-1/2 data-[activation-direction~=left]:[&_[data-current][data-starting-style]]:opacity-0",
       "data-[activation-direction~=right]:[&_[data-current][data-starting-style]]:translate-x-1/2 data-[activation-direction~=right]:[&_[data-current][data-starting-style]]:opacity-0",
