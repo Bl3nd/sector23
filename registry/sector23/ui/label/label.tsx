@@ -2,7 +2,9 @@ import { mergeProps, useRender } from "@base-ui/react";
 
 import { label } from "./label.styles";
 
-function Label({ className, render, ...props }: useRender.ComponentProps<"label">) {
+type LabelProps = useRender.ComponentProps<"label">;
+
+function Label({ className, render, ...props }: LabelProps) {
   const defaultProps = {
     className: label({ className }),
     "data-slot": "label",

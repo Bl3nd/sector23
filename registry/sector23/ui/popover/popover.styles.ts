@@ -4,9 +4,10 @@ const popover = tv({
   slots: {
     trigger: "",
     backdrop: [
-      "fixed inset-0 bg-black/20 transition-[background-color,opacity] duration-150 ease-emphasized",
+      "fixed inset-0 min-h-dvh bg-black/20 transition-[background-color,opacity] duration-150 ease-emphasized",
       "data-ending-style:opacity-0",
       "data-starting-style:opacity-0",
+      "supports-[-webkit-touch-callout:none]:absolute",
       "dark:bg-black/50",
     ],
     portal: "",
