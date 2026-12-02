@@ -57,17 +57,21 @@ import {
 
 {% demo name="DialogNested" /%}
 
-### Outside scroll
+### Inside scroll
 
 <!-- TODO: Add after Scroll Area -->
 
-### Inside scroll
+### Outside scroll
 
 <!-- TODO: Add after Scroll Area -->
 
 ### Outside element
 
 {% demo name="DialogOutsideElement" /%}
+
+### More examples
+
+[Base UI](https://base-ui.com/react/components/dialog#examples) has more examples such as detaching a trigger or multiple triggers, managing custom focus, and opening a `Dialog` from a `Menu`.
 
 ## API reference
 
@@ -76,6 +80,26 @@ import {
 | Prop      | Type      | Default |
 | --------- | --------- | ------- |
 | `outside` | `boolean` | `false` |
+
+### DialogHeader
+
+Renders a `div` element.
+
+| Prop     | Type                 | Default |
+| -------- | -------------------- | ------- |
+| `render` | `React.ReactElement` | -       |
+
+To see more information about the `render` prop, visit Base UI's [`useRender`](https://base-ui.com/react/utils/use-render) function documentation.
+
+### DialogFooter
+
+Renders a `div` element.
+
+| Prop     | Type                 | Default |
+| -------- | -------------------- | ------- |
+| `render` | `React.ReactElement` | -       |
+
+To see more information about the `render` prop, visit Base UI's [`useRender`](https://base-ui.com/react/utils/use-render) function documentation.
 
 ## Credits
 
