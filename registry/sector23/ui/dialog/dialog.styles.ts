@@ -23,7 +23,7 @@ const dialog = tv({
       false: {
         viewport: "",
         popup:
-          "fixed top-[calc(50%+1.25rem*var(--nested-dialogs))] left-1/2 max-w-[calc(100vw-3rem)] -translate-x-1/2 -translate-y-1/2 scale-[calc(1-0.1*var(--nested-dialogs))] flex-col gap-1.5 rounded-lg border border-border bg-popover p-3 text-popover-foreground shadow-lg transition-[top,opacity,scale] after:pointer-events-none after:absolute after:inset-0 after:bg-black/5 after:opacity-0 after:transition-opacity after:duration-150 after:ease-default data-ending-style:top-[calc(50%+0.25rem+1.25rem*var(--nested-dialogs))] data-ending-style:scale-95 data-nested-dialog-open:after:opacity-100 data-starting-style:top-[calc(50%+0.25rem+1.25rem*var(--nested-dialogs))] data-starting-style:scale-95 sm:w-md",
+          "fixed top-[calc(50%+1.25rem*var(--nested-dialogs))] left-1/2 max-w-[calc(100vw-3rem)] -translate-x-1/2 -translate-y-1/2 scale-[calc(1-0.1*var(--nested-dialogs))] flex-col gap-3 rounded-lg border border-border bg-popover p-3 text-popover-foreground shadow-lg transition-[top,opacity,scale] after:pointer-events-none after:absolute after:inset-0 after:bg-black/5 after:opacity-0 after:transition-opacity after:duration-150 after:ease-default data-ending-style:top-[calc(50%+0.25rem+1.25rem*var(--nested-dialogs))] data-ending-style:scale-95 data-nested-dialog-open:after:opacity-100 data-starting-style:top-[calc(50%+0.25rem+1.25rem*var(--nested-dialogs))] data-starting-style:scale-95 sm:w-md",
       },
       true: {
         viewport: "fixed inset-0 grid place-items-center px-4 py-12 xl:py-6",
