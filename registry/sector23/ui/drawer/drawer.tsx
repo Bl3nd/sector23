@@ -51,25 +51,30 @@ function DrawerIndent({ className, ...props }: DrawerIndentProps) {
   );
 }
 
-type DrawerProps = BaseDrawer.Root.Props;
+type DrawerProps<Payload = unknown> = BaseDrawer.Root.Props<Payload>;
 
-function Drawer({ children, snapPoints, swipeDirection, ...props }: DrawerProps) {
+function Drawer<Payload = unknown>({
+  children,
+  snapPoints,
+  swipeDirection,
+  ...props
+}: DrawerProps<Payload>) {
   const snap = snapPoints != null && (swipeDirection ?? "down") === "down";
 
   return (
     <DrawerContext.Provider value={{ snap }}>
-      <BaseDrawer.Root snapPoints={snapPoints} swipeDirection={swipeDirection} {...props}>
+      <BaseDrawer.Root<Payload> snapPoints={snapPoints} swipeDirection={swipeDirection} {...props}>
         {children}
       </BaseDrawer.Root>
     </DrawerContext.Provider>
   );
 }
 
-type DrawerTriggerProps = BaseDrawer.Trigger.Props;
+type DrawerTriggerProps<Payload = unknown> = BaseDrawer.Trigger.Props<Payload>;
 
-function DrawerTrigger({ className, ...props }: DrawerTriggerProps) {
+function DrawerTrigger<Payload = unknown>({ className, ...props }: DrawerTriggerProps<Payload>) {
   return (
-    <BaseDrawer.Trigger
+    <BaseDrawer.Trigger<Payload>
       data-slot="drawer-trigger"
       className={mergeClassName(drawer().trigger(), className)}
       {...props}

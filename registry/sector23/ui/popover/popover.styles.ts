@@ -37,8 +37,8 @@ const popover = tv({
     description: "text-sm leading-tight text-muted-foreground",
     close: "",
     viewport: [
-      "relative size-full overflow-clip p-(--viewport-padding) [--viewport-padding:0.75rem]",
-      "**:data-current:w-[calc(var(--popup-width)-2*var(--viewport-padding))]",
+      "relative size-full overflow-clip p-(--viewport-padding)",
+      "[--viewport-padding:0.75rem]",
       "data-instant:duration-0",
       "**:data-previous:truncate",
       "data-[activation-direction~=down]:[&_[data-current][data-starting-style]]:-translate-y-1/2 data-[activation-direction~=down]:[&_[data-current][data-starting-style]]:opacity-0",
@@ -49,7 +49,7 @@ const popover = tv({
       "data-[activation-direction~=left]:[&_[data-previous][data-ending-style]]:translate-x-1/2 data-[activation-direction~=left]:[&_[data-previous][data-ending-style]]:opacity-0",
       "data-[activation-direction~=right]:[&_[data-previous][data-ending-style]]:-translate-x-1/2 data-[activation-direction~=right]:[&_[data-previous][data-ending-style]]:opacity-0",
       "data-[activation-direction~=up]:[&_[data-previous][data-ending-style]]:-translate-y-1/2 data-[activation-direction~=up]:[&_[data-previous][data-ending-style]]:opacity-0",
-      "**:[[data-current],[data-previous]]:translate-x-0 **:[[data-current],[data-previous]]:opacity-100 **:[[data-current],[data-previous]]:transition-[translate,opacity] **:[[data-current],[data-previous]]:duration-[200ms,150ms] **:[[data-current],[data-previous]]:ease-emphasized",
+      "**:[[data-current],[data-previous]]:w-[calc(var(--popup-width)-2*var(--viewport-padding))] **:[[data-current],[data-previous]]:translate-x-0 **:[[data-current],[data-previous]]:opacity-100 **:[[data-current],[data-previous]]:transition-[translate,opacity] **:[[data-current],[data-previous]]:duration-[200ms,150ms] **:[[data-current],[data-previous]]:ease-emphasized",
     ],
   },
 });

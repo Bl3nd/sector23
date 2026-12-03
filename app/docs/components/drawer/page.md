@@ -102,6 +102,10 @@ _Note:_ Only swipe direction `down` is supported.
 
 {% demo name="DrawerOpenWithSwipe" /%}
 
+### More examples
+
+[Base UI](https://base-ui.com/react/components/drawer#examples) has more examples such as detached triggers and a non-modal drawer.
+
 ## Credits
 
 ### Base UI

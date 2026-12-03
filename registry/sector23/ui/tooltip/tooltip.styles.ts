@@ -28,7 +28,8 @@ const tooltip = tv({
       "data-[side=top]:-bottom-1.5 data-[side=top]:rotate-180",
     ],
     viewport: [
-      "relative size-full overflow-clip px-(--viewport-inline-padding) py-1 [--viewport-inline-padding:0.5rem]",
+      "relative size-full overflow-clip px-(--viewport-inline-padding) py-1",
+      "[--viewport-inline-padding:0.5rem]",
       "data-instant:duration-0",
       "data-[activation-direction~=down]:[&_[data-current][data-starting-style]]:-translate-y-1/2 data-[activation-direction~=down]:[&_[data-current][data-starting-style]]:opacity-0",
       "data-[activation-direction~=left]:[&_[data-current][data-starting-style]]:-translate-x-1/2 data-[activation-direction~=left]:[&_[data-current][data-starting-style]]:opacity-0",
