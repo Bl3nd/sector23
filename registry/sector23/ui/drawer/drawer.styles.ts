@@ -12,7 +12,7 @@ const drawer = tv({
       "data-active:transform-[scale(calc(0.98+(0.02*var(--drawer-swipe-progress))))_translateY(calc(0.5rem*(1-var(--drawer-swipe-progress))))] data-active:rounded-tl-(--indent-radius) data-active:rounded-tr-(--indent-radius)",
     ],
     trigger: "",
-    swipeArea: "absolute",
+    swipeArea: "absolute data-disabled:opacity-50",
     portal: "",
     backdrop: [
       "fixed inset-0 min-h-dvh bg-black opacity-[calc(var(--backdrop-opacity)*(1-var(--drawer-swipe-progress)))] transition-opacity duration-200 ease-emphasized motion-reduce:duration-0",
