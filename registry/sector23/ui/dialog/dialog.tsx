@@ -21,21 +21,21 @@ function useDialog() {
 
 const createDialogHandle = BaseDialog.createHandle;
 
-type DialogProps = BaseDialog.Root.Props & DialogVariantProps;
+type DialogProps<Payload = unknown> = BaseDialog.Root.Props<Payload> & DialogVariantProps;
 
-function Dialog({ outside, children, ...props }: DialogProps) {
+function Dialog<Payload = unknown>({ outside, children, ...props }: DialogProps<Payload>) {
   return (
     <DialogContext.Provider value={{ outside }}>
-      <BaseDialog.Root {...props}>{children}</BaseDialog.Root>
+      <BaseDialog.Root<Payload> {...props}>{children}</BaseDialog.Root>
     </DialogContext.Provider>
   );
 }
 
-type DialogTriggerProps = BaseDialog.Trigger.Props;
+type DialogTriggerProps<Payload = unknown> = BaseDialog.Trigger.Props<Payload>;
 
-function DialogTrigger({ className, ...props }: DialogTriggerProps) {
+function DialogTrigger<Payload = unknown>({ className, ...props }: DialogTriggerProps<Payload>) {
   return (
-    <BaseDialog.Trigger
+    <BaseDialog.Trigger<Payload>
       data-slot="dialog-trigger"
       className={mergeClassName(dialog().trigger(), className)}
       {...props}

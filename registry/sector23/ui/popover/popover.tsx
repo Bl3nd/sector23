@@ -14,9 +14,9 @@ function Popover<Payload = unknown>(props: PopoverProps<Payload>) {
   return <BasePopover.Root<Payload> {...props} />;
 }
 
-type PopoverTriggerProps<Payload> = BasePopover.Trigger.Props<Payload>;
+type PopoverTriggerProps<Payload = unknown> = BasePopover.Trigger.Props<Payload>;
 
-function PopoverTrigger<Payload>({ className, ...props }: PopoverTriggerProps<Payload>) {
+function PopoverTrigger<Payload = unknown>({ className, ...props }: PopoverTriggerProps<Payload>) {
   return (
     <BasePopover.Trigger<Payload>
       data-slot="popover-trigger"

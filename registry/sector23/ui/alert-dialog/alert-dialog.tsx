@@ -8,17 +8,20 @@ import { alertDialog } from "./alert-dialog.styles";
 
 const createAlertDialogHandle = BaseAlertDialog.createHandle;
 
-type AlertDialogProps = BaseAlertDialog.Root.Props;
+type AlertDialogProps<Payload = unknown> = BaseAlertDialog.Root.Props<Payload>;
 
-function AlertDialog(props: AlertDialogProps) {
-  return <BaseAlertDialog.Root {...props} />;
+function AlertDialog<Payload = unknown>(props: AlertDialogProps<Payload>) {
+  return <BaseAlertDialog.Root<Payload> {...props} />;
 }
 
-type AlertDialogTriggerProps = BaseAlertDialog.Trigger.Props;
+type AlertDialogTriggerProps<Payload = unknown> = BaseAlertDialog.Trigger.Props<Payload>;
 
-function AlertDialogTrigger({ className, ...props }: AlertDialogTriggerProps) {
+function AlertDialogTrigger<Payload = unknown>({
+  className,
+  ...props
+}: AlertDialogTriggerProps<Payload>) {
   return (
-    <BaseAlertDialog.Trigger
+    <BaseAlertDialog.Trigger<Payload>
       data-slot="alert-dialog-trigger"
       className={mergeClassName(alertDialog().trigger(), className)}
       {...props}

@@ -8,11 +8,15 @@ import type { ToggleVariantProps } from "./toggle.styles";
 
 import { toggle } from "./toggle.styles";
 
-type ToggleProps<Value extends string> = BaseToggle.Props<Value> & ToggleVariantProps;
+type ToggleProps<TValue extends string = string> = BaseToggle.Props<TValue> & ToggleVariantProps;
 
-function Toggle<Value extends string>({ size, className, ...props }: ToggleProps<Value>) {
+function Toggle<TValue extends string = string>({
+  size,
+  className,
+  ...props
+}: ToggleProps<TValue>) {
   return (
-    <BaseToggle<Value>
+    <BaseToggle<TValue>
       data-slot="toggle"
       className={mergeClassName(toggle({ size }), className)}
       {...props}

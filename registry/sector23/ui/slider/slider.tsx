@@ -19,9 +19,10 @@ function useSlider() {
   return useContext(SliderContext);
 }
 
-type SliderProps<Value extends number | readonly number[]> = BaseSlider.Root.Props<Value>;
+type SliderProps<Value extends number | readonly number[] = number | readonly number[]> =
+  BaseSlider.Root.Props<Value>;
 
-function Slider<Value extends number | readonly number[]>({
+function Slider<Value extends number | readonly number[] = number | readonly number[]>({
   size,
   className,
   children,

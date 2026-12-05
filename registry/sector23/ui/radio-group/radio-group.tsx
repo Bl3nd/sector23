@@ -6,11 +6,11 @@ import { mergeClassName } from "@/lib/merge-tv";
 
 import { radioGroup } from "./radio-group.styles";
 
-type RadioGroupProps<Value> = BaseRadioGroup.Props<Value>;
+type RadioGroupProps<TValue = any> = BaseRadioGroup.Props<TValue>;
 
-function RadioGroup<Value>({ className, ...props }: RadioGroupProps<Value>) {
+function RadioGroup<TValue = any>({ className, ...props }: RadioGroupProps<TValue>) {
   return (
-    <BaseRadioGroup<Value>
+    <BaseRadioGroup<TValue>
       data-slot="radio-group"
       className={mergeClassName(radioGroup().group(), className)}
       {...props}
@@ -18,11 +18,11 @@ function RadioGroup<Value>({ className, ...props }: RadioGroupProps<Value>) {
   );
 }
 
-type RadioProps<Value> = BaseRadio.Root.Props<Value>;
+type RadioProps<TValue = any> = BaseRadio.Root.Props<TValue>;
 
-function Radio<Value>({ className, ...props }: RadioProps<Value>) {
+function Radio<TValue = any>({ className, ...props }: RadioProps<TValue>) {
   return (
-    <BaseRadio.Root<Value>
+    <BaseRadio.Root<TValue>
       data-slot="radio"
       className={mergeClassName(radioGroup().root(), className)}
       {...props}

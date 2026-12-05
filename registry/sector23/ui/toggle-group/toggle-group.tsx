@@ -6,9 +6,12 @@ import { mergeClassName } from "@/lib/merge-tv";
 
 import { toggleGroup } from "./toggle-group.styles";
 
-type ToggleGroupProps<Value extends string> = BaseToggleGroup.Props<Value>;
+type ToggleGroupProps<Value extends string = string> = BaseToggleGroup.Props<Value>;
 
-function ToggleGroup<Value extends string>({ className, ...props }: ToggleGroupProps<Value>) {
+function ToggleGroup<Value extends string = string>({
+  className,
+  ...props
+}: ToggleGroupProps<Value>) {
   return (
     <BaseToggleGroup<Value>
       data-slot="toggle-group"

@@ -20,9 +20,9 @@ function Tooltip<Payload = unknown>(props: TooltipProps<Payload>) {
   return <BaseTooltip.Root<Payload> {...props} />;
 }
 
-type TooltipTriggerProps<Payload> = BaseTooltip.Trigger.Props<Payload>;
+type TooltipTriggerProps<Payload = unknown> = BaseTooltip.Trigger.Props<Payload>;
 
-function TooltipTrigger<Payload>({ className, ...props }: TooltipTriggerProps<Payload>) {
+function TooltipTrigger<Payload = unknown>({ className, ...props }: TooltipTriggerProps<Payload>) {
   return (
     <BaseTooltip.Trigger<Payload>
       data-slot="tooltip-trigger"
