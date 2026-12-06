@@ -1,0 +1,103 @@
+import { tv } from "tailwind-variants";
+
+const contextMenu = tv({
+  slots: {
+    trigger: "",
+    portal: "",
+    backdrop: [
+      "fixed inset-0 min-h-dvh bg-black/20 transition-[background-color,opacity] duration-150 ease-emphasized",
+      "data-ending-style:opacity-0",
+      "data-starting-style:opacity-0",
+      "supports-[-webkit-touch-callout:none]:absolute",
+      "dark:bg-black/50",
+    ],
+    positioner: "",
+    popup: [
+      "relative flex max-h-(--available-height) max-w-(--available-width) origin-(--transform-origin) flex-col rounded-lg border border-border bg-popover p-1.5 text-popover-foreground shadow-lg transition-[opacity,scale] duration-150 ease-emphasized outline-none",
+      "data-ending-sytle:opacity-0",
+      "data-starting-style:opacity-0",
+      "motion-safe:data-ending-style:scale-95",
+      "motion-safe:data-starting-style:scale-95",
+    ],
+    arrow: [
+      "relative block h-1.5 w-3 overflow-clip transition-[left] duration-150 ease-emphasized",
+      "before:absolute before:bottom-0 before:left-1/2 before:h-[calc(6px*sqrt(2))] before:w-[calc(6px*sqrt(2))] before:transform-[translate(-50%,50%)_rotate(45deg)] before:border before:border-border before:bg-popover before:will-change-transform before:content-['']",
+      "data-[side=bottom]:-top-1.5",
+      "data-[side=inline-end]:-inset-s-2.25 data-[side=inline-end]:-rotate-90",
+      "data-[side=inline-start]:-inset-e-2.25 data-[side=inline-start]:rotate-90",
+      "data-[side=left]:-right-2.25 data-[side=left]:rotate-90",
+      "data-[side=right]:-left-2.25 data-[side=right]:-rotate-90",
+      "data-[side=top]:-bottom-1.5 data-[side=top]:rotate-180",
+    ],
+    item: [
+      "flex h-9 shrink-0 items-center justify-between gap-2 rounded-sm px-2.5 text-sm transition-opacity duration-150 ease-default outline-none select-none",
+      "data-disabled:opacity-50",
+      "data-highlighted:relative data-highlighted:z-0 data-highlighted:text-accent-foreground",
+      "data-highlighted:before:absolute data-highlighted:before:inset-0 data-highlighted:before:z-[-1] data-highlighted:before:rounded-sm data-highlighted:before:bg-accent data-highlighted:before:content-['']",
+      "[&_kbd]:shrink-0 [&_kbd]:font-mono [&_kbd]:text-xs [&_kbd]:text-muted-foreground",
+      "[&_svg]:shrink-0",
+      "[&_svg:not([class*='size-'])]:size-3.5",
+      "[&>span]:flex [&>span]:items-center [&>span]:gap-2",
+    ],
+    linkItem: [
+      "flex min-h-9 shrink-0 items-center justify-between gap-2 rounded-sm px-2.5 text-sm transition-opacity duration-150 ease-default outline-none select-none",
+      "data-disabled:opacity-50",
+      "data-highlighted:relative data-highlighted:z-0 data-highlighted:text-accent-foreground",
+      "data-highlighted:before:absolute data-highlighted:before:inset-0 data-highlighted:before:z-[-1] data-highlighted:before:rounded-sm data-highlighted:before:bg-accent data-highlighted:before:content-['']",
+      "[&_svg]:shrink-0",
+      "[&_svg:not([class*='size-'])]:size-3.5",
+    ],
+    submenuTrigger: [
+      "flex min-h-9 shrink-0 items-center justify-between rounded-sm px-2.5 text-sm transition-opacity duration-150 ease-default outline-none select-none",
+      "has-[svg]:pe-1.5",
+      "data-disabled:opacity-50",
+      "data-highlighted:relative data-highlighted:z-0 data-highlighted:text-accent-foreground",
+      "data-highlighted:before:absolute data-highlighted:before:inset-0 data-highlighted:before:z-[-1] data-highlighted:before:rounded-sm data-highlighted:before:bg-accent data-highlighted:before:content-['']",
+      "[&_svg]:shrink-0",
+      "[&_svg:not([class*='size-'])]:size-3.5",
+    ],
+    group: "flex flex-col not-last:mb-1.5",
+    groupLabel:
+      "px-2.5 py-0.5 text-xs leading-relaxed tracking-wide text-muted-foreground uppercase",
+    radioGroup: "flex flex-col not-last:mb-1.5",
+    radioItem: [
+      "grid min-h-9 grid-cols-[1rem_1fr] items-center gap-1 px-2.5 text-sm transition-opacity duration-150 ease-default outline-none select-none",
+      "data-disabled:opacity-50",
+      "data-highlighted:relative data-highlighted:z-0 data-highlighted:text-accent-foreground",
+      "data-highlighted:before:absolute data-highlighted:before:inset-0 data-highlighted:before:z-[-1] data-highlighted:before:rounded-sm data-highlighted:before:bg-accent data-highlighted:before:content-['']",
+      "[&>span:not([data-slot=context-menu-radio-item-indicator])]:col-start-2",
+    ],
+    radioItemIndicator: [
+      "col-start-1 size-2.5 shrink-0 rounded-full transition-[opacity,scale] duration-200 ease-emphasized",
+      "data-checked:bg-primary",
+      "data-ending-style:opacity-0",
+      "data-starting-style:opacity-0",
+      "motion-safe:data-ending-style:scale-95",
+      "motion-safe:data-starting-style:scale-95",
+    ],
+    checkboxItem: [
+      "grid min-h-9 grid-cols-[1rem_1fr] items-center gap-1 px-2.5 text-sm outline-none select-none",
+      "data-disabled:opacity-50",
+      "data-highlighted:relative data-highlighted:z-0 data-highlighted:text-accent-foreground",
+      "data-highlighted:before:absolute data-highlighted:before:inset-0 data-highlighted:before:z-[-1] data-highlighted:before:rounded-sm data-highlighted:before:bg-accent data-highlighted:before:content-['']",
+      "[&>span:not([data-slot=context-menu-checkbox-item-indicator])]:col-start-2",
+    ],
+    checkboxItemIndicator: [
+      "col-start-1 transition-[opacity,scale] duration-150 ease-emphasized",
+      "data-checked:text-primary",
+      "data-ending-style:opacity-0",
+      "data-starting-style:opacity-0",
+      "motion-safe:data-ending-style:scale-95",
+      "motion-safe:data-starting-style:scale-95",
+      "[&>svg]:shrink-0",
+      "[&>svg:not([class*='size-'])]:size-3.5",
+    ],
+    separator: [
+      "bg-border",
+      "data-[orientation=horizontal]:my-px data-[orientation=horizontal]:h-px data-[orientation=horizontal]:w-full",
+      "data-[orientation=vertical]:mx-px data-[orientation=vertical]:w-px data-[orientation=vertical]:self-stretch",
+    ],
+  },
+});
+
+export { contextMenu };
