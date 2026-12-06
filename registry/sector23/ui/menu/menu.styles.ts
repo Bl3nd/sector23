@@ -95,6 +95,7 @@ const menu = tv({
       "data-disabled:opacity-50",
       "data-highlighted:relative data-highlighted:z-0 data-highlighted:text-accent-foreground",
       "data-highlighted:before:absolute data-highlighted:before:inset-0 data-highlighted:before:z-[-1] data-highlighted:before:rounded-sm data-highlighted:before:bg-accent data-highlighted:before:content-['']",
+      "data-popup-open:bg-accent data-popup-open:text-accent-foreground",
       "[&_svg]:shrink-0",
       "[&_svg:not([class*='size-'])]:size-3.5",
     ],
