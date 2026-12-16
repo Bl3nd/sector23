@@ -7,6 +7,8 @@ nextjs:
 
 # Navigation Menu
 
+A list of links that can open panels of related links.
+
 {% demo name="NavigationMenuDefault" /%}
 
 ## Installation

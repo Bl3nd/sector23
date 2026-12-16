@@ -7,6 +7,8 @@ nextjs:
 
 # Tabs
 
+A set of panels where one is shown at a time.
+
 {% demo name="TabsDefault" /%}
 
 ## Installation

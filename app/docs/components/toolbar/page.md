@@ -7,6 +7,8 @@ nextjs:
 
 # Toolbar
 
+A group of controls for related actions.
+
 {% demo name="ToolbarDefault" /%}
 
 ## Installation

@@ -7,6 +7,8 @@ nextjs:
 
 # Accordion
 
+A stack of sections that expand and collapse to show their content.
+
 {% demo name="AccordionDefault" /%}
 
 ## Installation
