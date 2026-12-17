@@ -24,14 +24,19 @@ function useAccordion() {
   return useContext(AccordionContext);
 }
 
-type AccordionProps = BaseAccordion.Root.Props & {
+type AccordionProps<TValue = any> = BaseAccordion.Root.Props<TValue> & {
   icon?: AccordionIcon;
 };
 
-function Accordion({ icon = <ChevronDown />, className, children, ...props }: AccordionProps) {
+function Accordion<TValue = any>({
+  icon = <ChevronDown />,
+  className,
+  children,
+  ...props
+}: AccordionProps<TValue>) {
   return (
     <AccordionContext.Provider value={{ icon }}>
-      <BaseAccordion.Root
+      <BaseAccordion.Root<TValue>
         data-slot="accordion"
         className={mergeClassName(accordion().root(), className)}
         {...props}
