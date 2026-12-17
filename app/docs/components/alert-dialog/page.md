@@ -58,14 +58,6 @@ import {
 
 {% demo name="AlertDialogNested" /%}
 
-### Inside scroll
-
-<!-- TODO: Add after Scroll Area -->
-
-### Outside scroll
-
-<!-- TODO: Add after Scroll Area -->
-
 ### More examples
 
 [Base UI](https://base-ui.com/react/components/alert-dialog#examples) has more examples such as detaching a trigger or multiple triggers and opening an `AlertDialog` from a `Menu`.
