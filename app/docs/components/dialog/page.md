@@ -59,11 +59,11 @@ import {
 
 ### Inside scroll
 
-<!-- TODO: Add after Scroll Area -->
+{% demo name="DialogInsideScroll" /%}
 
 ### Outside scroll
 
-<!-- TODO: Add after Scroll Area -->
+{% demo name="DialogOutsideScroll" /%}
 
 ### Outside element
 
