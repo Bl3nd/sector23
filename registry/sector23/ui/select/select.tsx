@@ -224,10 +224,12 @@ function SelectGroup({ className, ...props }: SelectGroupProps) {
 type SelectGroupLabelProps = BaseSelect.GroupLabel.Props;
 
 function SelectGroupLabel({ className, ...props }: SelectGroupLabelProps) {
+  const { size } = useSelect();
+
   return (
     <BaseSelect.GroupLabel
       data-slot="select-group-label"
-      className={mergeClassName(select().groupLabel(), className)}
+      className={mergeClassName(select({ size }).groupLabel(), className)}
       {...props}
     />
   );

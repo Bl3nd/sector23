@@ -52,8 +52,7 @@ const select = tv({
     itemText: "font-normal text-foreground",
     itemIndicator: "ms-auto [&>svg]:pointer-events-none",
     group: "flex flex-col not-last:mb-1.5",
-    groupLabel:
-      "px-2.5 py-0.5 text-xs leading-relaxed tracking-wide text-muted-foreground uppercase",
+    groupLabel: "py-0.5 text-xs leading-relaxed tracking-wide text-muted-foreground uppercase",
     scrollUpArrow: [
       "top-0 z-1 flex h-4 w-full cursor-default items-center justify-center border-b border-border bg-popover text-center text-xs text-popover-foreground",
       "before:absolute before:left-0 before:size-full before:content-['']",
@@ -80,6 +79,7 @@ const select = tv({
         item: "min-h-8 ps-2 pe-1.5",
         itemText: "text-xs",
         itemIndicator: "[&>svg:not([class*='size-'])]:size-3",
+        groupLabel: "px-2",
       },
       medium: {
         trigger: "min-h-9 ps-2.5 text-sm has-data-[slot=select-icon]:pe-2",
@@ -87,6 +87,7 @@ const select = tv({
         item: "min-h-9 ps-2.5 pe-2",
         itemText: "text-sm",
         itemIndicator: "[&>svg:not([class*='size-'])]:size-3.5",
+        groupLabel: "px-2.5",
       },
       large: {
         trigger: "min-h-10 ps-3 text-base has-data-[slot=select-icon]:pe-2.5",
@@ -94,6 +95,7 @@ const select = tv({
         item: "min-h-10 ps-3 pe-2.5",
         itemText: "text-base",
         itemIndicator: "[&>svg:not([class*='size-'])]:size-4",
+        groupLabel: "px-3",
       },
     },
   },
