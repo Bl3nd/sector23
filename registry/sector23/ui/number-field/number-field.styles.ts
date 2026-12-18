@@ -6,8 +6,10 @@ const numberField = tv({
   slots: {
     root: "flex flex-col gap-1.5",
     scrubArea: [
+      "data-disabled:cursor-default!",
       "data-[direction=horizontal]:cursor-ew-resize",
       "data-[direction=vertical]:cursor-ns-resize",
+      "data-disabled:[&>label]:cursor-default!",
       "data-[direction=horizontal]:[&>label]:cursor-ew-resize",
       "data-[direction=vertical]:[&>label]:cursor-ns-resize",
     ],

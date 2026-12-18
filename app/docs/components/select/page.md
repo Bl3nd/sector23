@@ -117,6 +117,10 @@ const fonts = [
 
 {% demo name="SelectItemDisabled" /%}
 
+### Invalid
+
+{% demo name="SelectInvalid" /%}
+
 ## API reference
 
 ### Select

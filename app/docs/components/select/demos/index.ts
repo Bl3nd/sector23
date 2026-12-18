@@ -9,3 +9,4 @@ export { SelectNotOverlapping } from "./select-not-overlapping";
 export { SelectModal } from "./select-modal";
 export { SelectDisabled } from "./select-disabled";
 export { SelectItemDisabled } from "./select-item-disabled";
+export { SelectInvalid } from "./select-invalid";
