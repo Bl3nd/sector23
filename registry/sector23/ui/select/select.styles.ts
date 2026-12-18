@@ -10,6 +10,8 @@ const select = tv({
       "hover:bg-accent hover:text-accent-foreground",
       "focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/40",
       "data-disabled:pointer-events-none data-disabled:opacity-50",
+      "not-data-disabled:data-invalid:border-destructive",
+      "focus-visible:data-invalid:ring-destructive/40",
       "data-popup-open:bg-accent data-popup-open:text-accent-foreground",
     ],
     value: "data-placeholder:text-muted-foreground",
