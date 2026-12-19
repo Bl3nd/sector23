@@ -58,6 +58,7 @@ const combobox = tv({
     popup: [
       "relative min-w-(--anchor-width) origin-(--transform-origin) rounded-lg border border-border bg-popover font-normal text-popover-foreground shadow-lg transition-[opacity,scale] duration-150 ease-emphasized outline-none",
       "data-ending-style:scale-95 data-ending-style:opacity-0",
+      "data-instant:duration-0",
       "data-starting-style:scale-95 data-starting-style:opacity-0",
     ],
     arrow: [
@@ -79,7 +80,7 @@ const combobox = tv({
       "data-highlighted:bg-accent data-highlighted:text-accent-foreground",
     ],
     itemIndicator: "ms-auto [&>svg]:pointer-events-none",
-    group: "flex flex-col not-last:mb-1.5",
+    group: "flex flex-col not-last:mb-1.5 [[hidden]]:hidden",
     groupLabel: "py-0.5 text-xs leading-relaxed tracking-wide text-muted-foreground uppercase",
     separator: [
       "bg-border",

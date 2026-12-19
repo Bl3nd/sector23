@@ -241,11 +241,11 @@ function MenuGroupLabel({ className, ...props }: MenuGroupLabelProps) {
   );
 }
 
-type MenuRadioGroupProps = BaseMenu.RadioGroup.Props;
+type MenuRadioGroupProps<Value = any> = BaseMenu.RadioGroup.Props<Value>;
 
-function MenuRadioGroup({ className, ...props }: MenuRadioGroupProps) {
+function MenuRadioGroup<Value = any>({ className, ...props }: MenuRadioGroupProps<Value>) {
   return (
-    <BaseMenu.RadioGroup
+    <BaseMenu.RadioGroup<Value>
       data-slot="menu-radio-group"
       className={mergeClassName(menu().radioGroup(), className)}
       {...props}

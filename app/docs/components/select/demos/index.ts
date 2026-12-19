@@ -7,6 +7,7 @@ export { SelectObjectValues } from "./select-object-values";
 export { SelectGrouped } from "./select-grouped";
 export { SelectNotOverlapping } from "./select-not-overlapping";
 export { SelectModal } from "./select-modal";
+export { SelectFiltering } from "./select-filtering";
 export { SelectDisabled } from "./select-disabled";
 export { SelectItemDisabled } from "./select-item-disabled";
 export { SelectInvalid } from "./select-invalid";

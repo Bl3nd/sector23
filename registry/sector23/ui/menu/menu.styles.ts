@@ -99,10 +99,10 @@ const menu = tv({
       "[&_svg]:shrink-0",
       "[&_svg:not([class*='size-'])]:size-3.5",
     ],
-    group: "flex flex-col not-last:mb-1.5",
+    group: "flex flex-col not-last:mb-1.5 [[hidden]]:hidden",
     groupLabel:
       "px-2.5 py-0.5 text-xs leading-relaxed tracking-wide text-muted-foreground uppercase",
-    radioGroup: "flex flex-col not-last:mb-1.5",
+    radioGroup: "flex flex-col not-last:mb-1.5 [[hidden]]:hidden",
     radioItem: [
       "grid min-h-9 grid-cols-[1rem_1fr] items-center gap-1 px-2.5 text-sm transition-opacity duration-150 ease-default outline-none select-none",
       "data-disabled:opacity-50",

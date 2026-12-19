@@ -1,7 +1,8 @@
 "use client";
 
+import { mergeProps, useRender } from "@base-ui/react";
 import { Select as BaseSelect } from "@base-ui/react";
-import { Check, ChevronDown, ChevronsUpDown, ChevronUp } from "lucide-react";
+import { Check, ChevronDown, ChevronsUpDown, ChevronUp, X } from "lucide-react";
 import { createContext, useContext } from "react";
 
 import { mergeClassName } from "@/lib/merge-tv";
@@ -18,6 +19,14 @@ const SelectContext = createContext<SelectContext>({
 
 function useSelect() {
   return useContext(SelectContext);
+}
+
+const useSelectFilter = BaseSelect.useFilter;
+
+type SelectFilterProviderProps = BaseSelect.FilterProvider.Props;
+
+function SelectFilterProvider(props: SelectFilterProviderProps) {
+  return <BaseSelect.FilterProvider {...props} />;
 }
 
 type SelectProps<Value, Multiple extends boolean | undefined = false> = BaseSelect.Root.Props<
@@ -136,6 +145,69 @@ function SelectPopup({ className, ...props }: SelectPopupProps) {
     <BaseSelect.Popup
       data-slot="select-popup"
       className={mergeClassName(select().popup(), className)}
+      {...props}
+    />
+  );
+}
+
+type SelectInputContainerProps = useRender.ComponentProps<"div">;
+
+function SelectInputContainer({ className, render, ...props }: SelectInputContainerProps) {
+  const { size } = useSelect();
+
+  const defaultProps = {
+    className: select({ size }).inputContainer({ className }),
+    "data-slot": "select-input-container",
+  };
+
+  const element = useRender({
+    defaultTagName: "div",
+    render,
+    props: mergeProps<"div">(defaultProps, props),
+  });
+
+  return element;
+}
+
+type SelectInputProps = BaseSelect.Input.Props;
+
+function SelectInput({ className, ...props }: SelectInputProps) {
+  const { size } = useSelect();
+
+  return (
+    <BaseSelect.Input
+      data-slot="select-input"
+      className={mergeClassName(select({ size }).input(), className)}
+      {...props}
+    />
+  );
+}
+
+type SelectClearProps = BaseSelect.Clear.Props;
+
+function SelectClear({ className, children, ...props }: SelectClearProps) {
+  const { size } = useSelect();
+
+  return (
+    <BaseSelect.Clear
+      data-slot="select-clear"
+      className={mergeClassName(select({ size }).clear(), className)}
+      {...props}
+    >
+      {children ?? <X />}
+    </BaseSelect.Clear>
+  );
+}
+
+type SelectEmptyProps = BaseSelect.Empty.Props;
+
+function SelectEmpty({ className, ...props }: SelectEmptyProps) {
+  const { size } = useSelect();
+
+  return (
+    <BaseSelect.Empty
+      data-slot="select-empty"
+      className={mergeClassName(select({ size }).empty(), className)}
       {...props}
     />
   );
@@ -276,6 +348,8 @@ function SelectSeparator({ className, ...props }: SelectSeparatorProps) {
 }
 
 export {
+  useSelectFilter,
+  SelectFilterProvider,
   Select,
   SelectLabel,
   SelectTrigger,
@@ -285,6 +359,10 @@ export {
   SelectPortal,
   SelectPositioner,
   SelectPopup,
+  SelectInputContainer,
+  SelectInput,
+  SelectClear,
+  SelectEmpty,
   SelectList,
   SelectArrow,
   SelectItem,

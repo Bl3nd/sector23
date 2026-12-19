@@ -1,4 +1,6 @@
 export {
+  useSelectFilter,
+  SelectFilterProvider,
   Select,
   SelectLabel,
   SelectTrigger,
@@ -8,6 +10,10 @@ export {
   SelectPortal,
   SelectPositioner,
   SelectPopup,
+  SelectInputContainer,
+  SelectInput,
+  SelectClear,
+  SelectEmpty,
   SelectList,
   SelectArrow,
   SelectItem,

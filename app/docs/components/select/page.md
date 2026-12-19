@@ -109,6 +109,10 @@ const fonts = [
 
 {% demo name="SelectModal" /%}
 
+### Filtering
+
+{% demo name="SelectFiltering" /%}
+
 ### Disabled
 
 {% demo name="SelectDisabled" /%}
