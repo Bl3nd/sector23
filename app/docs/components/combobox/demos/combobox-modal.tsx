@@ -4,7 +4,6 @@ import { useId } from "react";
 
 import {
   Combobox,
-  ComboboxArrow,
   ComboboxBackdrop,
   ComboboxClear,
   ComboboxControlGroup,
@@ -60,7 +59,6 @@ export function ComboboxModal() {
         <ComboboxBackdrop />
         <ComboboxPositioner>
           <ComboboxPopup>
-            <ComboboxArrow />
             <ComboboxEmpty>No frameworks found.</ComboboxEmpty>
             <ComboboxList>
               {(framework: Framework) => (
