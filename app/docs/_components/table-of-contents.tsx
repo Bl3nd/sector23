@@ -69,7 +69,7 @@ export function TableOfContents({ items }: TableOfContentsProps) {
                     href={`#${item.id}`}
                     aria-current={isActive ? "location" : undefined}
                     onClick={() => setActiveId(item.id)}
-                    className={`mx-1 block rounded-sm border border-l border-transparent py-0.5 leading-snug text-muted-foreground transition-[color,border-color,box-shadow] outline-none hover:text-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/40 ${
+                    className={`mx-1 block truncate rounded-sm border border-l border-transparent py-0.5 leading-snug text-muted-foreground transition-[color,border-color,box-shadow] outline-none hover:text-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/40 ${
                       item.level === 3 ? "pl-6" : item.level === 4 ? "pl-9" : "pl-3"
                     }`}
                   >
