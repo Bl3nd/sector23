@@ -2,7 +2,7 @@ import { tv } from "tailwind-variants";
 
 const progress = tv({
   slots: {
-    root: "grid! grid-cols-[1fr_auto] gap-y-1.5",
+    root: "grid grid-cols-[1fr_auto] gap-y-1.5",
     track: [
       "col-span-full h-1 w-full overflow-hidden rounded-full bg-muted",
       "data-indeterminate:animate-pulse",
