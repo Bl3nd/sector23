@@ -27,7 +27,7 @@ export const heading = {
     const children = node.transformChildren(config);
     const level = node.attributes["level"];
     const id = level >= 2 ? generateID(children, attributes) : attributes.id;
-    let className = "scroll-mt-8 text-foreground font-serif ";
+    let className = "scroll-mt-[calc(var(--header-height)+1.5rem)] text-foreground font-serif ";
 
     switch (level) {
       case 1:

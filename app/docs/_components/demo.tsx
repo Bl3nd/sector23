@@ -58,8 +58,10 @@ export async function Demo({ component, name }: DemoProps) {
 
   return (
     <div className="my-6 flex flex-col gap-1.5 rounded-xl border border-border bg-card p-2">
-      <div className="flex items-center justify-between">
-        <p className="ms-1 font-mono text-xs font-medium tracking-tight">{name}.tsx</p>
+      <div className="flex items-center justify-end sm:justify-between">
+        <p className="ms-1 hidden font-mono text-xs font-medium tracking-tight sm:block">
+          {name}.tsx
+        </p>
         {source ? (
           <DemoToolbar code={source} title={`${name}.tsx`}>
             {highlightedHtml ? (

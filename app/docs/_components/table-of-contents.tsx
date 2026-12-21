@@ -56,7 +56,7 @@ export function TableOfContents({ items }: TableOfContentsProps) {
   return (
     <aside aria-label="Table of contents" className="hidden w-56 shrink-0 lg:block">
       {items.length > 0 ? (
-        <nav className="sticky top-8 max-h-[calc(100vh-4rem)] overflow-y-auto">
+        <nav className="sticky top-[calc(var(--header-height)+1.5rem)] max-h-[calc(100dvh-var(--header-height)-3rem)] overflow-y-auto">
           <p className="mb-3 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
             On this page
           </p>

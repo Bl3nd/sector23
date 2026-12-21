@@ -4,6 +4,7 @@ import { Asap, Fraunces, JetBrains_Mono } from "next/font/google";
 
 import "./globals.css";
 import { LayoutInspectorMount } from "./components/layout-inspector-mount";
+import { SiteHeader } from "./components/site-header";
 import ThemeProvider from "./components/theme-provider";
 
 const asap = Asap({
@@ -27,6 +28,12 @@ export const metadata: Metadata = {
     template: "%s | Sector23",
   },
   description: "A component library utilizing Base UI and Tailwind CSS",
+  icons: {
+    icon: {
+      url: "/Sector23-favicon-32.svg",
+      type: "image/svg+xml",
+    },
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -44,7 +51,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           enableSystem
           disableTransitionOnChange
         >
-          <div className="isolate flex min-h-dvh flex-col px-4 sm:px-6 lg:px-8">{children}</div>
+          <div className="isolate flex min-h-dvh flex-col">
+            <SiteHeader />
+            {children}
+          </div>
         </ThemeProvider>
       </body>
     </html>

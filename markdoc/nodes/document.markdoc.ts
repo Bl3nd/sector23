@@ -48,6 +48,25 @@ function collectHeadings(nodes: RenderableTreeNode[]): TocItem[] {
   return items;
 }
 
+function findHeaderEnd(nodes: RenderableTreeNode[]): number {
+  const renderable = nodes.filter(
+    (node) => node !== null && node !== undefined && typeof node !== "boolean",
+  );
+  const h1Index = renderable.findIndex((node) => Tag.isTag(node) && node.name === "h1");
+
+  if (h1Index === -1) {
+    return 0;
+  }
+
+  const next = renderable[h1Index + 1];
+
+  if (Tag.isTag(next) && next.name === "p") {
+    return h1Index + 2;
+  }
+
+  return h1Index + 1;
+}
+
 export const document = {
   ...defaultNodes.document,
   render: Document,
@@ -55,11 +74,12 @@ export const document = {
     const attributes = node.transformAttributes(config);
     const children = node.transformChildren(config);
     const toc = collectHeadings(children);
+    const headerEnd = findHeaderEnd(children);
     const renderName =
       typeof config.nodes?.document?.render === "string"
         ? config.nodes.document.render
         : "Document";
 
-    return new Tag(renderName, { ...attributes, toc }, children);
+    return new Tag(renderName, { ...attributes, toc, headerEnd }, children);
   },
 };
