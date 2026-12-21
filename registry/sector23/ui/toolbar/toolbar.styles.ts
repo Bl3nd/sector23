@@ -20,7 +20,7 @@ const toolbar = tv({
     ],
     group: [
       "flex h-full items-center gap-0",
-      "**:data-slot:rounded-sm! **:data-slot:border-0 **:data-slot:shadow-none",
+      "**:data-slot:rounded-sm! **:data-slot:border-transparent **:data-slot:shadow-none",
       "data-[orientation=horizontal]:flex-row data-[orientation=horizontal]:**:data-slot:h-full!",
       "data-[orientation=vertical]:flex-col",
     ],

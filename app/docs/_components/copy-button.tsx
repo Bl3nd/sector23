@@ -8,7 +8,7 @@ interface CopyButtonProps {
   className?: string;
 }
 
-export function CopyButton({ code, className }: CopyButtonProps) {
+export function useCopyToClipboard(code: string) {
   const [copied, setCopied] = useState(false);
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -20,7 +20,7 @@ export function CopyButton({ code, className }: CopyButtonProps) {
     };
   }, []);
 
-  async function handleCopy() {
+  async function copy() {
     try {
       await navigator.clipboard.writeText(code);
       setCopied(true);
@@ -38,10 +38,16 @@ export function CopyButton({ code, className }: CopyButtonProps) {
     }
   }
 
+  return { copied, copy };
+}
+
+export function CopyButton({ code, className }: CopyButtonProps) {
+  const { copied, copy } = useCopyToClipboard(code);
+
   return (
     <button
       type="button"
-      onClick={handleCopy}
+      onClick={copy}
       aria-label={copied ? "Copied to clipboard" : "Copy code"}
       className={`inline-flex size-7 items-center justify-center rounded-md border border-transparent text-muted-foreground transition-colors hover:border-border hover:bg-accent hover:text-foreground focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:outline-none ${className ?? ""}`}
     >

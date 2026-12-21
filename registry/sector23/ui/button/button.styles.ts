@@ -4,7 +4,7 @@ import { tv } from "tailwind-variants";
 
 const button = tv({
   base: [
-    "inline-flex shrink-0 transform-gpu items-center justify-center gap-2 rounded-md border font-medium whitespace-nowrap shadow-md transition-[color,background-color,border-color,box-shadow,opacity,scale] duration-150 ease-default will-change-transform outline-none select-none",
+    "inline-flex shrink-0 items-center justify-center gap-2 rounded-md border font-medium whitespace-nowrap shadow-md transition-[color,background-color,border-color,box-shadow,opacity,scale] duration-150 ease-default will-change-transform outline-none select-none",
     "focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/40",
     "motion-safe:active:not-aria-[haspopup]:scale-98",
     "data-disabled:pointer-events-none data-disabled:opacity-50",
