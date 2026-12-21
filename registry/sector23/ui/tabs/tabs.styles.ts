@@ -40,6 +40,7 @@ const tabs = tv({
           "data-[orientation=horizontal]:translate-x-(--active-tab-left)",
           "data-[orientation=vertical]:inset-s-auto data-[orientation=vertical]:top-0 data-[orientation=vertical]:translate-y-(--active-tab-top)",
           "motion-safe:transition-[translate,width,box-shadow]",
+          "motion-reduce:transition-none",
         ],
       },
       line: {
@@ -49,6 +50,7 @@ const tabs = tv({
           "data-[orientation=horizontal]:bottom-0 data-[orientation=horizontal]:h-0.5 data-[orientation=horizontal]:w-(--active-tab-width) data-[orientation=horizontal]:translate-x-(--active-tab-left)",
           "data-[orientation=vertical]:inset-s-auto data-[orientation=vertical]:inset-e-0 data-[orientation=vertical]:h-(--active-tab-height) data-[orientation=vertical]:w-0.5 data-[orientation=vertical]:translate-y-(--active-tab-top)",
           "motion-safe:transition-[translate,width]",
+          "motion-reduce:transition-none",
         ],
       },
     },

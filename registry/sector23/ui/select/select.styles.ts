@@ -27,9 +27,11 @@ const select = tv({
     positioner: "outline-none select-none",
     popup: [
       "group/popup relative min-w-(--anchor-width) origin-(--transform-origin) overflow-clip rounded-lg border border-border bg-popover bg-clip-padding text-popover-foreground shadow-lg transition-[opacity,scale] duration-150 ease-emphasized outline-none",
-      "data-ending-style:scale-95 data-ending-style:opacity-0",
+      "data-ending-style:opacity-0",
       "data-instant:duration-0",
-      "data-starting-style:scale-95 data-starting-style:opacity-0",
+      "data-starting-style:opacity-0",
+      "motion-safe:data-ending-style:scale-95",
+      "motion-safe:data-starting-style:scale-95",
       "data-[side=none]:min-w-[calc(var(--anchor-width)+0.5rem)] data-[side=none]:translate-y-px",
       "data-[side=none]:data-ending-style:scale-100 data-[side=none]:data-ending-style:opacity-100 data-[side=none]:data-ending-style:transition-none",
       "data-[side=none]:data-starting-style:scale-100 data-[side=none]:data-starting-style:opacity-100 data-[side=none]:data-starting-style:transition-none",

@@ -6,10 +6,11 @@ const drawer = tv({
   slots: {
     indentBackground: "absolute inset-0",
     indent: [
-      "relative origin-[center_top] transform-[scale(1)_translateY(0)] bg-muted p-4 text-muted-foreground duration-[calc(150ms*var(--indent-transition)),calc(100ms*var(--indent-transition))] will-change-transform",
+      "relative origin-[center_top] transform-[scale(1)_translateY(0)] bg-muted p-4 text-muted-foreground will-change-transform",
       "[--indent-radius:calc(1rem*(1-var(--drawer-swipe-progress)))] [--indent-transition:calc(1-clamp(0,calc(var(--drawer-swipe-progress)*100000),1))]",
-      "[transition:transform_200ms_ease-emphasized,border-radius_100ms_ease-emphasized]",
+      "[transition:transform_calc(200ms*var(--indent-transition))_var(--ease-emphasized),border-radius_calc(100ms*var(--indent-transition))_var(--ease-emphasized)]",
       "data-active:transform-[scale(calc(0.98+(0.02*var(--drawer-swipe-progress))))_translateY(calc(0.5rem*(1-var(--drawer-swipe-progress))))] data-active:rounded-tl-(--indent-radius) data-active:rounded-tr-(--indent-radius)",
+      "motion-reduce:transition-none",
     ],
     trigger: "",
     swipeArea: "absolute data-disabled:opacity-50",

@@ -4,7 +4,7 @@ const avatar = tv({
   slots: {
     root: "relative inline-flex size-9 items-center justify-center overflow-hidden rounded-full bg-muted align-middle text-sm leading-none font-normal text-foreground select-none",
     image: [
-      "absolute inset-0 size-full object-cover transition-opacity duration-150 ease-emphasized",
+      "absolute inset-0 size-full object-cover transition-opacity duration-150 ease-default",
       "data-ending-style:opacity-0",
       "data-error:invisible",
       "data-loading:invisible",

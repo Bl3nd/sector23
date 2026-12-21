@@ -27,7 +27,7 @@ const field = tv({
       "text-sm leading-tight font-medium transition-[color,opacity] duration-150 ease-default",
       "not-data-disabled:text-destructive",
       "data-disabled:text-foreground data-disabled:opacity-50",
-      "data-ending-style:opacity-100",
+      "data-ending-style:opacity-0",
       "data-starting-style:opacity-0",
     ],
   },

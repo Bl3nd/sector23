@@ -22,19 +22,19 @@ const numberField = tv({
       "focus-within:data-invalid:ring-destructive/40",
     ],
     decrement: [
-      "flex shrink-0 items-center justify-center bg-transparent text-foreground transition-colors duration-150 ease-default will-change-transform",
+      "flex shrink-0 items-center justify-center bg-transparent text-foreground transition-[color,background-color,opacity] duration-150 ease-default will-change-transform",
       "hover:bg-accent hover:text-accent-foreground",
       "data-disabled:pointer-events-none data-disabled:opacity-50",
       "[&>svg]:pointer-events-none [&>svg]:shrink-0",
     ],
     input: [
-      "inline-flex size-full bg-transparent text-center font-normal text-foreground tabular-nums outline-none",
+      "inline-flex size-full bg-transparent text-center font-normal text-foreground tabular-nums transition-opacity duration-150 ease-default outline-none",
       "placeholder:text-muted-foreground",
       "data-disabled:opacity-50",
       "any-pointer-coarse:text-base",
     ],
     increment: [
-      "flex shrink-0 items-center justify-center bg-transparent text-foreground transition-colors duration-150 ease-default will-change-transform",
+      "flex shrink-0 items-center justify-center bg-transparent text-foreground transition-[color,background-color,opacity] duration-150 ease-default will-change-transform",
       "hover:bg-accent hover:text-accent-foreground",
       "data-disabled:pointer-events-none data-disabled:opacity-50",
       "[&>svg]:pointer-events-none [&>svg]:shrink-0",

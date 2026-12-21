@@ -30,7 +30,13 @@ const autocomplete = tv({
       "not-in-data-disabled:data-disabled:opacity-50",
       "not-data-disabled:data-popup-open:bg-accent not-data-disabled:data-popup-open:text-accent-foreground",
     ],
-    icon: "[&>svg]:pointer-events-none",
+    icon: [
+      "transition-transform duration-150 ease-emphasized",
+      "in-data-popup-open:rotate-180",
+      "data-popup-open:rotate-180",
+      "motion-reduce:transition-none",
+      "[&>svg]:pointer-events-none",
+    ],
     clear: [
       "flex items-center justify-center rounded-xs p-0.5 text-foreground transition-[color,background-color,opacity] duration-150 ease-default",
       "not-data-disabled:hover:bg-accent not-data-disabled:hover:text-accent-foreground",
@@ -47,8 +53,14 @@ const autocomplete = tv({
       "dark:bg-black/50",
     ],
     positioner: "outline-none",
-    popup:
-      "relative min-w-(--anchor-width) origin-(--transform-origin) rounded-lg border border-border bg-popover font-normal text-popover-foreground shadow-lg outline-none",
+    popup: [
+      "relative min-w-(--anchor-width) origin-(--transform-origin) rounded-lg border border-border bg-popover font-normal text-popover-foreground shadow-lg transition-[opacity,scale] duration-150 ease-emphasized outline-none",
+      "data-ending-style:opacity-0",
+      "data-instant:duration-0",
+      "data-starting-style:opacity-0",
+      "motion-safe:data-ending-style:scale-95",
+      "motion-safe:data-starting-style:scale-95",
+    ],
     arrow: [
       "relative block h-1.5 w-3 overflow-clip transition-[left,right] duration-150 ease-emphasized",
       "before:absolute before:bottom-0 before:left-1/2 before:h-[calc(6px*sqrt(2))] before:w-[calc(6px*sqrt(2))] before:-translate-x-1/2 before:translate-y-1/2 before:rotate-45 before:border before:border-border before:bg-popover before:will-change-transform before:content-['']",

@@ -16,9 +16,11 @@ const radioGroup = tv({
     indicator: [
       "size-2.5 rounded-[inherit] transition-[opacity,scale] duration-200 ease-emphasized",
       "data-checked:bg-primary-foreground",
-      "data-ending-style:scale-95 data-ending-style:opacity-0",
-      "data-starting-style:scale-95 data-starting-style:opacity-0",
-      "data-unchecked:hidden",
+      "data-ending-style:opacity-0",
+      "data-starting-style:opacity-0",
+      "motion-safe:data-ending-style:scale-95",
+      "motion-safe:data-starting-style:scale-95",
+      "motion-reduce:transition-opacity",
     ],
   },
 });

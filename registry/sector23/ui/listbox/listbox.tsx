@@ -84,6 +84,7 @@ function ListboxItemIndicator({ className, children, ...props }: ListboxItemIndi
     <BaseListbox.ItemIndicator
       data-slot="listbox-item-indicator"
       className={mergeClassName(listbox({ size }).itemIndicator(), className)}
+      keepMounted
       {...props}
     >
       {children ?? <Check />}

@@ -23,10 +23,11 @@ const navigationMenu = tv({
     icon: [
       "flex items-center justify-center transition-transform duration-150 ease-emphasized",
       "data-popup-open:rotate-180",
+      "motion-reduce:transition-none",
       "[&>svg]:pointer-events-none [&>svg]:shrink-0",
     ],
     content: [
-      "h-full w-(--available-width) p-3 transition-[opacity,translate] duration-150 ease-emphasized",
+      "h-full w-(--available-width) p-3 transition-[translate,opacity] duration-[200ms,150ms] ease-emphasized",
       "data-ending-style:opacity-0",
       "data-starting-style:opacity-0",
       "motion-safe:data-ending-style:data-[activation-direction=down]:-translate-y-1/2",
@@ -64,8 +65,10 @@ const navigationMenu = tv({
     ],
     popup: [
       "relative h-(--popup-height) w-(--popup-width) origin-(--transform-origin) rounded-lg border border-border bg-popover text-popover-foreground shadow-lg transition-[width,height,opacity,scale] duration-150 ease-emphasized outline-none",
-      "data-ending-style:scale-95 data-ending-style:opacity-0",
-      "data-starting-style:scale-95 data-starting-style:opacity-0",
+      "data-ending-style:opacity-0",
+      "data-starting-style:opacity-0",
+      "motion-safe:data-ending-style:scale-95",
+      "motion-safe:data-starting-style:scale-95",
     ],
     viewport: "relative size-full overflow-hidden",
     arrow: [

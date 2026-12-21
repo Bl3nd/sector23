@@ -14,7 +14,7 @@ const contextMenu = tv({
     positioner: "",
     popup: [
       "relative flex max-h-(--available-height) max-w-(--available-width) origin-(--transform-origin) flex-col rounded-lg border border-border bg-popover p-1.5 text-popover-foreground shadow-lg transition-[opacity,scale] duration-150 ease-emphasized outline-none",
-      "data-ending-sytle:opacity-0",
+      "data-ending-style:opacity-0",
       "data-starting-style:opacity-0",
       "motion-safe:data-ending-style:scale-95",
       "motion-safe:data-starting-style:scale-95",
@@ -84,7 +84,7 @@ const contextMenu = tv({
       "[&>span:not([data-slot=context-menu-checkbox-item-indicator])]:col-start-2",
     ],
     checkboxItemIndicator: [
-      "col-start-1 transition-[opacity,scale] duration-150 ease-emphasized",
+      "col-start-1 transition-[opacity,scale] duration-200 ease-emphasized",
       "data-checked:text-primary",
       "data-ending-style:opacity-0",
       "data-starting-style:opacity-0",

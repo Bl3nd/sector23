@@ -5,7 +5,13 @@ import { tv } from "tailwind-variants";
 const combobox = tv({
   slots: {
     label: "text-sm font-medium text-foreground",
-    icon: "[&>svg]:pointer-events-none",
+    icon: [
+      "transition-transform duration-150 ease-emphasized",
+      "in-data-popup-open:rotate-180",
+      "data-popup-open:rotate-180",
+      "motion-reduce:transition-none",
+      "[&>svg]:pointer-events-none",
+    ],
     controlGroup: "flex flex-col gap-1.5 will-change-transform",
     input: [
       "size-full font-normal text-foreground transition-[border-color,box-shadow,opacity] duration-150 ease-default outline-none",
@@ -57,9 +63,11 @@ const combobox = tv({
     positioner: "outline-none",
     popup: [
       "relative min-w-(--anchor-width) origin-(--transform-origin) rounded-lg border border-border bg-popover font-normal text-popover-foreground shadow-lg transition-[opacity,scale] duration-150 ease-emphasized outline-none",
-      "data-ending-style:scale-95 data-ending-style:opacity-0",
+      "data-ending-style:opacity-0",
       "data-instant:duration-0",
-      "data-starting-style:scale-95 data-starting-style:opacity-0",
+      "data-starting-style:opacity-0",
+      "motion-safe:data-ending-style:scale-95",
+      "motion-safe:data-starting-style:scale-95",
     ],
     arrow: [
       "relative block h-1.5 w-3 overflow-clip transition-[left,right] duration-150 ease-emphasized",
