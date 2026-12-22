@@ -1,0 +1,34 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "checkbox-group",
+  "title": "Checkbox Group",
+  "description": "A group of options where any number can be selected.",
+  "dependencies": [
+    "@base-ui/react@^1.10.0",
+    "tailwind-variants@^4.1.0"
+  ],
+  "registryDependencies": [
+    "@sector23/merge-tv"
+  ],
+  "files": [
+    {
+      "path": "registry/sector23/ui/checkbox-group/checkbox-group.tsx",
+      "content": "\"use client\";\n\nimport { CheckboxGroup as BaseCheckboxGroup } from \"@base-ui/react\";\n\nimport { mergeClassName } from \"@/lib/merge-tv\";\n\nimport { checkboxGroup } from \"./checkbox-group.styles\";\n\ntype CheckboxGroupProps = BaseCheckboxGroup.Props;\n\nfunction CheckboxGroup({ className, ...props }: CheckboxGroupProps) {\n  return (\n    <BaseCheckboxGroup\n      data-slot=\"checkbox-group\"\n      className={mergeClassName(checkboxGroup(), className)}\n      {...props}\n    />\n  );\n}\n\nexport { CheckboxGroup };\n",
+      "type": "registry:ui",
+      "target": "@ui/checkbox-group/checkbox-group.tsx"
+    },
+    {
+      "path": "registry/sector23/ui/checkbox-group/checkbox-group.styles.ts",
+      "content": "import { tv } from \"tailwind-variants\";\n\nconst checkboxGroup = tv({\n  base: \"flex flex-col gap-1.5\",\n});\n\nexport { checkboxGroup };\n",
+      "type": "registry:ui",
+      "target": "@ui/checkbox-group/checkbox-group.styles.ts"
+    },
+    {
+      "path": "registry/sector23/ui/checkbox-group/index.ts",
+      "content": "export { CheckboxGroup } from \"./checkbox-group\";\n",
+      "type": "registry:ui",
+      "target": "@ui/checkbox-group/index.ts"
+    }
+  ],
+  "type": "registry:ui"
+}

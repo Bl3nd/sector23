@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "merge-tv",
+  "title": "Merge TV",
+  "description": "Merges tailwind-variants class names with caller className values, including function classNames.",
+  "dependencies": [
+    "tailwind-variants@^4.1.0"
+  ],
+  "files": [
+    {
+      "path": "lib/merge-tv.ts",
+      "content": "import type { ClassNameValue } from \"tailwind-variants\";\n\nimport { twMerge } from \"tailwind-variants\";\n\ntype VariantClassName = ClassNameValue;\ntype ClassNameType<State> = ((state: State) => string | undefined) | undefined;\n\nfunction mergeClassName<State>(\n  part: VariantClassName,\n  className: string | ClassNameType<State>,\n): string | ((state: State) => string) {\n  if (typeof className === \"function\") {\n    return (state: State) => twMerge(part, className(state));\n  }\n\n  return twMerge(part, className);\n}\n\nexport { mergeClassName };\n",
+      "type": "registry:lib",
+      "target": "@lib/merge-tv.ts"
+    }
+  ],
+  "type": "registry:lib"
+}

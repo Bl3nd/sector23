@@ -1,0 +1,41 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "listbox",
+  "title": "Listbox",
+  "description": "An always-visible list of options for selecting one or more values.",
+  "dependencies": [
+    "@base-ui/react@^1.10.0",
+    "tailwind-variants@^4.1.0",
+    "lucide-react@^1.95.0"
+  ],
+  "registryDependencies": [
+    "@sector23/merge-tv"
+  ],
+  "files": [
+    {
+      "path": "registry/sector23/ui/listbox/listbox.tsx",
+      "content": "\"use client\";\n\nimport { ListboxPreview as BaseListbox } from \"@base-ui/react\";\nimport { Check } from \"lucide-react\";\nimport { createContext, useContext } from \"react\";\n\nimport { mergeClassName } from \"@/lib/merge-tv\";\n\nimport type { ListboxVariantProps } from \"./listbox.styles\";\n\nimport { listbox } from \"./listbox.styles\";\n\ntype ListboxContext = ListboxVariantProps;\n\nconst ListboxContext = createContext<ListboxContext>({\n  size: \"medium\",\n});\n\nfunction useListboxContext() {\n  return useContext(ListboxContext);\n}\n\ntype ListboxProps<\n  Value,\n  Multiple extends boolean | \"opt-in\" | undefined = false,\n> = BaseListbox.Root.Props<Value, Multiple> & ListboxVariantProps;\n\nfunction ListBox<Value, Multiple extends boolean | \"opt-in\" | undefined = false>({\n  size,\n  children,\n  ...props\n}: ListboxProps<Value, Multiple>) {\n  return (\n    <ListboxContext.Provider value={{ size }}>\n      <BaseListbox.Root<Value, Multiple> {...props}>{children}</BaseListbox.Root>\n    </ListboxContext.Provider>\n  );\n}\n\ntype ListboxLabelProps = BaseListbox.Label.Props;\n\nfunction ListboxLabel({ className, ...props }: ListboxLabelProps) {\n  return (\n    <BaseListbox.Label\n      data-slot=\"listbox-label\"\n      className={mergeClassName(listbox().label(), className)}\n      {...props}\n    />\n  );\n}\n\ntype ListboxListProps = BaseListbox.List.Props;\n\nfunction ListboxList({ className, ...props }: ListboxListProps) {\n  return (\n    <BaseListbox.List\n      data-slot=\"listbox-list\"\n      className={mergeClassName(listbox().list(), className)}\n      {...props}\n    />\n  );\n}\n\ntype ListboxItemProps = BaseListbox.Item.Props;\n\nfunction ListboxItem({ className, ...props }: ListboxItemProps) {\n  const { size } = useListboxContext();\n\n  return (\n    <BaseListbox.Item\n      data-slot=\"listbox-item\"\n      className={mergeClassName(listbox({ size }).item(), className)}\n      {...props}\n    />\n  );\n}\n\ntype ListboxItemIndicatorProps = BaseListbox.ItemIndicator.Props;\n\nfunction ListboxItemIndicator({ className, children, ...props }: ListboxItemIndicatorProps) {\n  const { size } = useListboxContext();\n\n  return (\n    <BaseListbox.ItemIndicator\n      data-slot=\"listbox-item-indicator\"\n      className={mergeClassName(listbox({ size }).itemIndicator(), className)}\n      keepMounted\n      {...props}\n    >\n      {children ?? <Check />}\n    </BaseListbox.ItemIndicator>\n  );\n}\n\ntype ListboxGroupProps = BaseListbox.Group.Props;\n\nfunction ListboxGroup({ className, ...props }: ListboxGroupProps) {\n  return (\n    <BaseListbox.Group\n      data-slot=\"listbox-group\"\n      className={mergeClassName(listbox().group(), className)}\n      {...props}\n    />\n  );\n}\n\ntype ListboxGroupLabelProps = BaseListbox.GroupLabel.Props;\n\nfunction ListboxGroupLabel({ className, ...props }: ListboxGroupLabelProps) {\n  return (\n    <BaseListbox.GroupLabel\n      data-slot=\"listbox-group-label\"\n      className={mergeClassName(listbox().groupLabel(), className)}\n      {...props}\n    />\n  );\n}\n\nexport {\n  ListBox,\n  ListboxLabel,\n  ListboxList,\n  ListboxItem,\n  ListboxItemIndicator,\n  ListboxGroup,\n  ListboxGroupLabel,\n};\n",
+      "type": "registry:ui",
+      "target": "@ui/listbox/listbox.tsx"
+    },
+    {
+      "path": "registry/sector23/ui/listbox/listbox.styles.ts",
+      "content": "import type { VariantProps } from \"tailwind-variants\";\n\nimport { tv } from \"tailwind-variants\";\n\nconst listbox = tv({\n  slots: {\n    label: \"text-sm font-medium text-foreground select-none\",\n    list: \"outline-none\",\n    item: [\n      \"flex items-center gap-2 rounded-md border border-transparent transition-[border-color,box-shadow,opacity] duration-150 ease-default outline-none select-none\",\n      \"hover:bg-accent hover:text-accent-foreground\",\n      \"focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/40\",\n      \"data-disabled:pointer-events-none data-disabled:opacity-50\",\n      \"data-selected:not-has-data-[slot=listbox-item-indicator]:bg-accent data-selected:not-has-data-[slot=listbox-item-indicator]:text-accent-foreground\",\n    ],\n    itemIndicator: [\n      \"ms-auto flex shrink-0 items-center justify-center transition-[opacity,scale] duration-200 ease-emphasized\",\n      \"not-data-selected:opacity-0\",\n      \"data-ending-style:opacity-0\",\n      \"data-starting-style:opacity-0\",\n      \"motion-safe:not-data-selected:scale-95\",\n      \"motion-safe:data-ending-style:scale-95\",\n      \"motion-safe:data-starting-style:scale-95\",\n      \"motion-reduce:transition-opacity\",\n      \"[&>svg]:pointer-events-none [&>svg]:shrink-0\",\n    ],\n    group: \"flex flex-col not-last:mb-1.5\",\n    groupLabel: \"text-xs leading-relaxed tracking-wide text-muted-foreground uppercase\",\n  },\n  variants: {\n    size: {\n      small: {\n        item: \"min-h-8 ps-2 pe-1.5 text-xs\",\n        itemIndicator: \"[&>svg:not([class*='size-'])]:size-3\",\n      },\n      medium: {\n        item: \"min-h-9 ps-2.5 pe-2 text-sm\",\n        itemIndicator: \"[&>svg:not([class*='size-'])]:size-3.5\",\n      },\n      large: {\n        item: \"min-h-10 ps-3 pe-2.5 text-base\",\n        itemIndicator: \"[&>svg:not([class*='size-'])]:size-4\",\n      },\n    },\n  },\n  defaultVariants: {\n    size: \"medium\",\n  },\n});\n\ntype ListboxVariantProps = VariantProps<typeof listbox>;\n\nexport { listbox };\nexport type { ListboxVariantProps };\n",
+      "type": "registry:ui",
+      "target": "@ui/listbox/listbox.styles.ts"
+    },
+    {
+      "path": "registry/sector23/ui/listbox/index.ts",
+      "content": "export {\n  ListBox,\n  ListboxLabel,\n  ListboxList,\n  ListboxItem,\n  ListboxItemIndicator,\n  ListboxGroup,\n  ListboxGroupLabel,\n} from \"./listbox\";\n",
+      "type": "registry:ui",
+      "target": "@ui/listbox/index.ts"
+    }
+  ],
+  "cssVars": {
+    "theme": {
+      "ease-default": "cubic-bezier(0.9, 0, 0.1, 1)",
+      "ease-emphasized": "cubic-bezier(0.36, 0, 0.64, 1)"
+    }
+  },
+  "type": "registry:ui"
+}

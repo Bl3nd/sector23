@@ -1,0 +1,34 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toggle-group",
+  "title": "Toggle Group",
+  "description": "A group of buttons that stay pressed or unpressed.",
+  "dependencies": [
+    "@base-ui/react@^1.10.0",
+    "tailwind-variants@^4.1.0"
+  ],
+  "registryDependencies": [
+    "@sector23/merge-tv"
+  ],
+  "files": [
+    {
+      "path": "registry/sector23/ui/toggle-group/toggle-group.tsx",
+      "content": "\"use client\";\n\nimport { ToggleGroup as BaseToggleGroup } from \"@base-ui/react\";\n\nimport { mergeClassName } from \"@/lib/merge-tv\";\n\nimport { toggleGroup } from \"./toggle-group.styles\";\n\ntype ToggleGroupProps<Value extends string = string> = BaseToggleGroup.Props<Value>;\n\nfunction ToggleGroup<Value extends string = string>({\n  className,\n  ...props\n}: ToggleGroupProps<Value>) {\n  return (\n    <BaseToggleGroup<Value>\n      data-slot=\"toggle-group\"\n      className={mergeClassName(toggleGroup(), className)}\n      {...props}\n    />\n  );\n}\n\nexport { ToggleGroup };\n",
+      "type": "registry:ui",
+      "target": "@ui/toggle-group/toggle-group.tsx"
+    },
+    {
+      "path": "registry/sector23/ui/toggle-group/toggle-group.styles.ts",
+      "content": "import { tv } from \"tailwind-variants\";\n\nconst toggleGroup = tv({\n  base: \"flex gap-1.5 data-[orientation=horizontal]:flex-row data-[orientation=vertical]:flex-col\",\n});\n\nexport { toggleGroup };\n",
+      "type": "registry:ui",
+      "target": "@ui/toggle-group/toggle-group.styles.ts"
+    },
+    {
+      "path": "registry/sector23/ui/toggle-group/index.ts",
+      "content": "export { ToggleGroup } from \"./toggle-group\";\n",
+      "type": "registry:ui",
+      "target": "@ui/toggle-group/index.ts"
+    }
+  ],
+  "type": "registry:ui"
+}

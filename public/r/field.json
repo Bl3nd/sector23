@@ -1,0 +1,39 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "field",
+  "title": "Field",
+  "description": "A form control grouped with its label, description, and validation message.",
+  "dependencies": [
+    "@base-ui/react@^1.10.0",
+    "tailwind-variants@^4.1.0"
+  ],
+  "registryDependencies": [
+    "@sector23/merge-tv"
+  ],
+  "files": [
+    {
+      "path": "registry/sector23/ui/field/field.tsx",
+      "content": "\"use client\";\n\nimport { Field as BaseField } from \"@base-ui/react\";\nimport { createContext, useContext } from \"react\";\n\nimport { mergeClassName } from \"@/lib/merge-tv\";\n\nimport type { FieldVariantProps } from \"./field.styles\";\n\nimport { field } from \"./field.styles\";\n\ntype FieldContext = FieldVariantProps;\n\nconst FieldContext = createContext<FieldContext>({\n  size: \"medium\",\n});\n\nfunction useField() {\n  return useContext(FieldContext);\n}\n\ntype FieldProps = BaseField.Root.Props & FieldVariantProps;\n\nfunction Field({ size, className, children, ...props }: FieldProps) {\n  return (\n    <FieldContext.Provider value={{ size }}>\n      <BaseField.Root\n        data-slot=\"field\"\n        className={mergeClassName(field({ size }).root(), className)}\n        {...props}\n      >\n        {children}\n      </BaseField.Root>\n    </FieldContext.Provider>\n  );\n}\n\ntype FieldLabelProps = BaseField.Label.Props;\n\nfunction FieldLabel({ className, ...props }: FieldLabelProps) {\n  return (\n    <BaseField.Label\n      data-slot=\"field-label\"\n      className={mergeClassName(field().label(), className)}\n      {...props}\n    />\n  );\n}\n\ntype FieldControlProps = BaseField.Control.Props;\n\nfunction FieldControl({ className, ...props }: FieldControlProps) {\n  const { size } = useField();\n\n  return (\n    <BaseField.Control\n      data-slot=\"field-control\"\n      className={mergeClassName(field({ size }).control(), className)}\n      {...props}\n    />\n  );\n}\n\ntype FieldDescriptionProps = BaseField.Description.Props;\n\nfunction FieldDescription({ className, ...props }: FieldDescriptionProps) {\n  return (\n    <BaseField.Description\n      data-slot=\"field-description\"\n      className={mergeClassName(field().description(), className)}\n      {...props}\n    />\n  );\n}\n\ntype FieldItemProps = BaseField.Item.Props;\n\nfunction FieldItem({ className, ...props }: FieldItemProps) {\n  return (\n    <BaseField.Item\n      data-slot=\"field-item\"\n      className={mergeClassName(field().item(), className)}\n      {...props}\n    />\n  );\n}\n\ntype FieldErrorProps = BaseField.Error.Props;\n\nfunction FieldError({ className, ...props }: FieldErrorProps) {\n  return (\n    <BaseField.Error\n      data-slot=\"field-error\"\n      className={mergeClassName(field().error(), className)}\n      {...props}\n    />\n  );\n}\n\ntype FieldValidityProps = BaseField.Validity.Props;\n\nfunction FieldValidity(props: FieldValidityProps) {\n  return <BaseField.Validity {...props} />;\n}\n\nexport { Field, FieldLabel, FieldControl, FieldDescription, FieldItem, FieldError, FieldValidity };\n",
+      "type": "registry:ui",
+      "target": "@ui/field/field.tsx"
+    },
+    {
+      "path": "registry/sector23/ui/field/field.styles.ts",
+      "content": "import type { VariantProps } from \"tailwind-variants\";\n\nimport { tv } from \"tailwind-variants\";\n\nconst field = tv({\n  slots: {\n    root: \"flex flex-col gap-1.5\",\n    label: [\n      \"text-sm font-medium text-foreground\",\n      \"has-[[data-slot=checkbox],[data-slot=radio],[data-slot=switch]]:flex has-[[data-slot=checkbox],[data-slot=radio],[data-slot=switch]]:items-center has-[[data-slot=checkbox],[data-slot=radio],[data-slot=switch]]:gap-1.5\",\n    ],\n    control: [\n      \"inline-flex w-full min-w-0 items-center rounded-md border border-input font-normal text-foreground shadow-md transition-[color,background-color,border-color,box-shadow,opacity] duration-150 ease-default outline-none\",\n      \"placeholder:text-muted-foreground\",\n      \"focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/40\",\n      \"data-disabled:opacity-50\",\n      \"not-data-disabled:data-invalid:border-destructive\",\n      \"focus-visible:data-invalid:ring-destructive/40\",\n      \"any-pointer-coarse:text-base\",\n    ],\n    description: [\n      \"text-sm text-muted-foreground transition-opacity duration-150 ease-default\",\n      \"data-disabled:opacity-50\",\n    ],\n    item: \"\",\n    error: [\n      \"text-sm leading-tight font-medium transition-[color,opacity] duration-150 ease-default\",\n      \"not-data-disabled:text-destructive\",\n      \"data-disabled:text-foreground data-disabled:opacity-50\",\n      \"data-ending-style:opacity-0\",\n      \"data-starting-style:opacity-0\",\n    ],\n  },\n  variants: {\n    size: {\n      small: {\n        control: \"h-8 px-2 text-xs\",\n      },\n      medium: {\n        control: \"h-9 px-2.5 text-sm\",\n      },\n      large: {\n        control: \"h-10 px-3 text-base\",\n      },\n    },\n  },\n  defaultVariants: {\n    size: \"medium\",\n  },\n});\n\ntype FieldVariantProps = VariantProps<typeof field>;\n\nexport { field };\nexport type { FieldVariantProps };\n",
+      "type": "registry:ui",
+      "target": "@ui/field/field.styles.ts"
+    },
+    {
+      "path": "registry/sector23/ui/field/index.ts",
+      "content": "export {\n  Field,\n  FieldLabel,\n  FieldControl,\n  FieldDescription,\n  FieldItem,\n  FieldError,\n  FieldValidity,\n} from \"./field\";\n",
+      "type": "registry:ui",
+      "target": "@ui/field/index.ts"
+    }
+  ],
+  "cssVars": {
+    "theme": {
+      "ease-default": "cubic-bezier(0.9, 0, 0.1, 1)"
+    }
+  },
+  "type": "registry:ui"
+}

@@ -1,0 +1,39 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toolbar",
+  "title": "Toolbar",
+  "description": "A group of controls for related actions.",
+  "dependencies": [
+    "@base-ui/react@^1.10.0",
+    "tailwind-variants@^4.1.0"
+  ],
+  "registryDependencies": [
+    "@sector23/merge-tv"
+  ],
+  "files": [
+    {
+      "path": "registry/sector23/ui/toolbar/toolbar.tsx",
+      "content": "\"use client\";\n\nimport { Toolbar as BaseToolbar } from \"@base-ui/react\";\n\nimport { mergeClassName } from \"@/lib/merge-tv\";\n\nimport { toolbar } from \"./toolbar.styles\";\n\ntype ToolbarProps = BaseToolbar.Root.Props;\n\nfunction Toolbar({ className, ...props }: ToolbarProps) {\n  return (\n    <BaseToolbar.Root\n      data-slot=\"toolbar\"\n      className={mergeClassName(toolbar().root(), className)}\n      {...props}\n    />\n  );\n}\n\ntype ToolbarButtonProps = BaseToolbar.Button.Props;\n\nfunction ToolbarButton({ className, ...props }: ToolbarButtonProps) {\n  return (\n    <BaseToolbar.Button\n      data-slot=\"toolbar-button\"\n      className={mergeClassName(toolbar().button(), className)}\n      {...props}\n    />\n  );\n}\n\ntype ToolbarLinkProps = BaseToolbar.Link.Props;\n\nfunction ToolbarLink({ className, ...props }: ToolbarLinkProps) {\n  return (\n    <BaseToolbar.Link\n      data-slot=\"toolbar-link\"\n      className={mergeClassName(toolbar().link(), className)}\n      {...props}\n    />\n  );\n}\n\ntype ToolbarInputProps = BaseToolbar.Input.Props;\n\nfunction ToolbarInput({ className, ...props }: ToolbarInputProps) {\n  return (\n    <BaseToolbar.Input\n      data-slot=\"toolbar-input\"\n      className={mergeClassName(toolbar().input(), className)}\n      {...props}\n    />\n  );\n}\n\ntype ToolbarGroupProps = BaseToolbar.Group.Props;\n\nfunction ToolbarGroup({ className, ...props }: ToolbarGroupProps) {\n  return (\n    <BaseToolbar.Group\n      data-slot=\"toolbar-group\"\n      className={mergeClassName(toolbar().group(), className)}\n      {...props}\n    />\n  );\n}\n\ntype ToolbarSeparatorProps = BaseToolbar.Separator.Props;\n\nfunction ToolbarSeparator({ className, ...props }: ToolbarSeparatorProps) {\n  return (\n    <BaseToolbar.Separator\n      data-slot=\"toolbar-separator\"\n      className={mergeClassName(toolbar().separator(), className)}\n      {...props}\n    />\n  );\n}\n\nexport { Toolbar, ToolbarButton, ToolbarLink, ToolbarInput, ToolbarGroup, ToolbarSeparator };\n",
+      "type": "registry:ui",
+      "target": "@ui/toolbar/toolbar.tsx"
+    },
+    {
+      "path": "registry/sector23/ui/toolbar/toolbar.styles.ts",
+      "content": "import { tv } from \"tailwind-variants\";\n\nconst toolbar = tv({\n  slots: {\n    root: [\n      \"flex h-9 items-center gap-1 rounded-lg border border-border bg-card p-1\",\n      \"data-[orientation=horizontal]:flex-row\",\n      \"data-[orientation=vertical]:h-full data-[orientation=vertical]:flex-col\",\n    ],\n    button: \"\",\n    link: [\n      \"line-clamp-1 rounded-xs text-sm text-muted-foreground transition-colors duration-150 ease-default outline-none\",\n      \"hover:text-card-foreground\",\n      \"focus-visible:ring-3 focus-visible:ring-ring/40\",\n      \"active:text-card-foreground\",\n    ],\n    input: [\n      \"rounded-sm shadow-none\",\n      \"data-[orientation=horizontal]:h-full data-[orientation=horizontal]:flex-1\",\n    ],\n    group: [\n      \"flex h-full items-center gap-0\",\n      \"**:data-slot:rounded-sm! **:data-slot:border-transparent **:data-slot:shadow-none\",\n      \"data-[orientation=horizontal]:flex-row data-[orientation=horizontal]:**:data-slot:h-full!\",\n      \"data-[orientation=vertical]:flex-col\",\n    ],\n    separator: [\n      \"bg-border\",\n      \"data-[orientation=horizontal]:my-0.5 data-[orientation=horizontal]:h-px data-[orientation=horizontal]:w-full\",\n      \"data-[orientation=vertical]:mx-0.5 data-[orientation=vertical]:h-full data-[orientation=vertical]:w-px data-[orientation=vertical]:self-stretch\",\n    ],\n  },\n});\n\nexport { toolbar };\n",
+      "type": "registry:ui",
+      "target": "@ui/toolbar/toolbar.styles.ts"
+    },
+    {
+      "path": "registry/sector23/ui/toolbar/index.ts",
+      "content": "export {\n  Toolbar,\n  ToolbarButton,\n  ToolbarLink,\n  ToolbarInput,\n  ToolbarGroup,\n  ToolbarSeparator,\n} from \"./toolbar\";\n",
+      "type": "registry:ui",
+      "target": "@ui/toolbar/index.ts"
+    }
+  ],
+  "cssVars": {
+    "theme": {
+      "ease-default": "cubic-bezier(0.9, 0, 0.1, 1)"
+    }
+  },
+  "type": "registry:ui"
+}

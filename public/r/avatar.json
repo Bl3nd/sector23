@@ -1,0 +1,39 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "avatar",
+  "title": "Avatar",
+  "description": "A profile picture that falls back to initials if the image is unavailable.",
+  "dependencies": [
+    "@base-ui/react@^1.10.0",
+    "tailwind-variants@^4.1.0"
+  ],
+  "registryDependencies": [
+    "@sector23/merge-tv"
+  ],
+  "files": [
+    {
+      "path": "registry/sector23/ui/avatar/avatar.tsx",
+      "content": "\"use client\";\n\nimport { Avatar as BaseAvatar } from \"@base-ui/react\";\n\nimport { mergeClassName } from \"@/lib/merge-tv\";\n\nimport { avatar } from \"./avatar.styles\";\n\ntype AvatarProps = BaseAvatar.Root.Props;\n\nfunction Avatar({ className, ...props }: AvatarProps) {\n  return (\n    <BaseAvatar.Root\n      data-slot=\"avatar\"\n      className={mergeClassName(avatar().root(), className)}\n      {...props}\n    />\n  );\n}\n\ntype AvatarImageProps = BaseAvatar.Image.Props;\n\nfunction AvatarImage({ className, ...props }: AvatarImageProps) {\n  return (\n    <BaseAvatar.Image\n      data-slot=\"avatar-image\"\n      className={mergeClassName(avatar().image(), className)}\n      {...props}\n    />\n  );\n}\n\ntype AvatarFallbackProps = BaseAvatar.Fallback.Props;\n\nfunction AvatarFallback({ className, ...props }: AvatarFallbackProps) {\n  return (\n    <BaseAvatar.Fallback\n      data-slot=\"avatar-fallback\"\n      className={mergeClassName(avatar().fallback(), className)}\n      {...props}\n    />\n  );\n}\n\nexport { Avatar, AvatarImage, AvatarFallback };\n",
+      "type": "registry:ui",
+      "target": "@ui/avatar/avatar.tsx"
+    },
+    {
+      "path": "registry/sector23/ui/avatar/avatar.styles.ts",
+      "content": "import { tv } from \"tailwind-variants\";\n\nconst avatar = tv({\n  slots: {\n    root: \"relative inline-flex size-9 items-center justify-center overflow-hidden rounded-full bg-muted align-middle text-sm leading-none font-normal text-foreground select-none\",\n    image: [\n      \"absolute inset-0 size-full object-cover transition-opacity duration-150 ease-default\",\n      \"data-ending-style:opacity-0\",\n      \"data-error:invisible\",\n      \"data-loading:invisible\",\n      \"data-starting-style:opacity-0\",\n    ],\n    fallback: \"absolute inset-0 flex size-full items-center justify-center\",\n  },\n});\n\nexport { avatar };\n",
+      "type": "registry:ui",
+      "target": "@ui/avatar/avatar.styles.ts"
+    },
+    {
+      "path": "registry/sector23/ui/avatar/index.ts",
+      "content": "export { Avatar, AvatarImage, AvatarFallback } from \"./avatar\";\n",
+      "type": "registry:ui",
+      "target": "@ui/avatar/index.ts"
+    }
+  ],
+  "cssVars": {
+    "theme": {
+      "ease-default": "cubic-bezier(0.9, 0, 0.1, 1)"
+    }
+  },
+  "type": "registry:ui"
+}

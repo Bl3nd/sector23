@@ -1,0 +1,39 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "otp-field",
+  "title": "OTP Field",
+  "description": "A field for entering a one-time code, one character at a time.",
+  "dependencies": [
+    "@base-ui/react@^1.10.0",
+    "tailwind-variants@^4.1.0"
+  ],
+  "registryDependencies": [
+    "@sector23/merge-tv"
+  ],
+  "files": [
+    {
+      "path": "registry/sector23/ui/otp-field/otp-field.tsx",
+      "content": "\"use client\";\n\nimport { OTPField as BaseOTPField } from \"@base-ui/react\";\n\nimport { mergeClassName } from \"@/lib/merge-tv\";\n\nimport { otpField } from \"./otp-field.styles\";\n\ntype OTPFieldProps = BaseOTPField.Root.Props;\n\nfunction OTPField({ className, ...props }: OTPFieldProps) {\n  return (\n    <BaseOTPField.Root\n      data-slot=\"otp-field\"\n      className={mergeClassName(otpField().root(), className)}\n      {...props}\n    />\n  );\n}\n\ntype OTPFieldInputProps = BaseOTPField.Input.Props;\n\nfunction OTPFieldInput({ className, ...props }: OTPFieldInputProps) {\n  return (\n    <BaseOTPField.Input\n      data-slot=\"otp-field-input\"\n      className={mergeClassName(otpField().input(), className)}\n      {...props}\n    />\n  );\n}\n\ntype OTPFieldSeparatorProps = BaseOTPField.Separator.Props;\n\nfunction OTPFieldSeparator({ className, ...props }: OTPFieldSeparatorProps) {\n  return (\n    <BaseOTPField.Separator\n      data-slot=\"otp-field-separator\"\n      className={mergeClassName(otpField().separator(), className)}\n      {...props}\n    />\n  );\n}\n\nexport { OTPField, OTPFieldInput, OTPFieldSeparator };\n",
+      "type": "registry:ui",
+      "target": "@ui/otp-field/otp-field.tsx"
+    },
+    {
+      "path": "registry/sector23/ui/otp-field/otp-field.styles.ts",
+      "content": "import { tv } from \"tailwind-variants\";\n\nconst otpField = tv({\n  slots: {\n    root: [\n      \"flex items-center gap-1.5 transition-opacity duration-150 ease-default\",\n      \"data-disabled:opacity-50\",\n    ],\n    input: [\n      \"size-9 rounded-md border border-input text-center text-sm font-normal text-foreground tabular-nums shadow-md transition-[border-color,box-shadow] duration-150 ease-default outline-none\",\n      \"placeholder:text-muted-foreground\",\n      \"focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/40\",\n      \"not-data-disabled:data-invalid:border-destructive\",\n      \"focus-visible:data-invalid:ring-destructive/40\",\n      \"any-pointer-coarse:text-base\",\n    ],\n    separator: [\n      \"bg-border\",\n      \"data-[orientation=horizontal]:h-px data-[orientation=horizontal]:w-4.5\",\n      \"data-[orientation=vertical]:w-px data-[orientation=vertical]:self-stretch\",\n    ],\n  },\n});\n\nexport { otpField };\n",
+      "type": "registry:ui",
+      "target": "@ui/otp-field/otp-field.styles.ts"
+    },
+    {
+      "path": "registry/sector23/ui/otp-field/index.ts",
+      "content": "export { OTPField, OTPFieldInput, OTPFieldSeparator } from \"./otp-field\";\n",
+      "type": "registry:ui",
+      "target": "@ui/otp-field/index.ts"
+    }
+  ],
+  "cssVars": {
+    "theme": {
+      "ease-default": "cubic-bezier(0.9, 0, 0.1, 1)"
+    }
+  },
+  "type": "registry:ui"
+}

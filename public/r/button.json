@@ -1,0 +1,39 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "button",
+  "title": "Button",
+  "description": "A clickable element that can perform actions.",
+  "dependencies": [
+    "@base-ui/react@^1.10.0",
+    "tailwind-variants@^4.1.0"
+  ],
+  "registryDependencies": [
+    "@sector23/merge-tv"
+  ],
+  "files": [
+    {
+      "path": "registry/sector23/ui/button/button.tsx",
+      "content": "\"use client\";\n\nimport { Button as BaseButton } from \"@base-ui/react\";\n\nimport { mergeClassName } from \"@/lib/merge-tv\";\n\nimport type { ButtonVariantProps } from \"./button.styles\";\n\nimport { button } from \"./button.styles\";\n\ntype ButtonProps = BaseButton.Props & ButtonVariantProps;\n\nfunction Button({ variant, size, className, ...props }: ButtonProps) {\n  return (\n    <BaseButton\n      data-slot=\"button\"\n      className={mergeClassName(button({ variant, size }), className)}\n      {...props}\n    />\n  );\n}\n\nexport { Button };\n",
+      "type": "registry:ui",
+      "target": "@ui/button/button.tsx"
+    },
+    {
+      "path": "registry/sector23/ui/button/button.styles.ts",
+      "content": "import type { VariantProps } from \"tailwind-variants\";\n\nimport { tv } from \"tailwind-variants\";\n\nconst button = tv({\n  base: [\n    \"inline-flex shrink-0 items-center justify-center gap-2 rounded-md border font-medium whitespace-nowrap shadow-md transition-[color,background-color,border-color,box-shadow,opacity,scale] duration-150 ease-default will-change-transform outline-none select-none\",\n    \"focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/40\",\n    \"motion-safe:active:not-aria-[haspopup]:scale-98\",\n    \"data-disabled:pointer-events-none data-disabled:opacity-50\",\n    \"[&_svg]:pointer-events-none [&_svg]:shrink-0\",\n    \"[&>span]:inline-flex [&>span]:items-center [&>span]:gap-2\",\n  ],\n  variants: {\n    variant: {\n      primary: [\n        \"border-transparent bg-primary text-primary-foreground\",\n        \"hover:bg-primary/90\",\n        \"data-popup-open:bg-primary/80\",\n      ],\n      secondary: [\n        \"border-transparent bg-secondary text-secondary-foreground\",\n        \"hover:bg-secondary/90\",\n        \"data-popup-open:bg-secondary/80\",\n      ],\n      destructive: [\n        \"border-transparent bg-destructive text-destructive-foreground\",\n        \"hover:bg-destructive/90\",\n        \"data-popup-open:bg-destructive/80\",\n      ],\n      outline: [\n        \"border-border bg-transparent text-foreground\",\n        \"hover:bg-accent hover:text-accent-foreground\",\n        \"data-popup-open:bg-accent data-popup-open:text-accent-foreground\",\n      ],\n      ghost: [\n        \"border-transparent bg-transparent text-foreground shadow-none\",\n        \"hover:bg-accent hover:text-accent-foreground\",\n        \"data-popup-open:bg-accent data-popup-open:text-accent-foreground\",\n      ],\n    },\n    size: {\n      small: [\n        \"h-8 px-2 text-xs\",\n        \"has-data-[inline=end]:pe-1.5\",\n        \"has-data-[inline=start]:ps-1.5\",\n        \"[&_svg:not([class*='size-'])]:size-3\",\n      ],\n      medium: [\n        \"h-9 px-2.5 text-sm\",\n        \"has-data-[inline=end]:pe-2\",\n        \"has-data-[inline=start]:ps-2\",\n        \"[&_svg:not([class*='size-'])]:size-3.5\",\n      ],\n      large: [\n        \"h-10 px-3 text-base\",\n        \"has-data-[inline=end]:pe-2.5\",\n        \"has-data-[inline=start]:ps-2.5\",\n        \"[&_svg:not([class*='size-'])]:size-4\",\n      ],\n      \"icon-small\": \"size-8 [&_svg:not([class*='size-'])]:size-4\",\n      \"icon-medium\": \"size-9 [&_svg:not([class*='size-'])]:size-4.5\",\n      \"icon-large\": \"size-10 [&_svg:not([class*='size-'])]:size-5\",\n    },\n  },\n  defaultVariants: {\n    variant: \"primary\",\n    size: \"medium\",\n  },\n});\n\ntype ButtonVariantProps = VariantProps<typeof button>;\n\nexport { button };\nexport type { ButtonVariantProps };\n",
+      "type": "registry:ui",
+      "target": "@ui/button/button.styles.ts"
+    },
+    {
+      "path": "registry/sector23/ui/button/index.ts",
+      "content": "export { Button } from \"./button\";\n",
+      "type": "registry:ui",
+      "target": "@ui/button/index.ts"
+    }
+  ],
+  "cssVars": {
+    "theme": {
+      "ease-default": "cubic-bezier(0.9, 0, 0.1, 1)"
+    }
+  },
+  "type": "registry:ui"
+}

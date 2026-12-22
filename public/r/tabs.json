@@ -1,0 +1,40 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tabs",
+  "title": "Tabs",
+  "description": "A set of panels where one is shown at a time.",
+  "dependencies": [
+    "@base-ui/react@^1.10.0",
+    "tailwind-variants@^4.1.0"
+  ],
+  "registryDependencies": [
+    "@sector23/merge-tv"
+  ],
+  "files": [
+    {
+      "path": "registry/sector23/ui/tabs/tabs.tsx",
+      "content": "\"use client\";\n\nimport { Tabs as BaseTabs } from \"@base-ui/react\";\nimport { createContext, useContext } from \"react\";\n\nimport { mergeClassName } from \"@/lib/merge-tv\";\n\nimport type { TabsVariantProps } from \"./tabs.styles\";\n\nimport { tabs } from \"./tabs.styles\";\n\ntype TabsContext = TabsVariantProps;\n\nconst TabsContext = createContext<TabsContext>({\n  variant: \"default\",\n  animated: false,\n});\n\nfunction useTabs() {\n  return useContext(TabsContext);\n}\n\ntype TabsProps = BaseTabs.Root.Props & TabsVariantProps;\n\nfunction Tabs({ variant, animated, className, children, ...props }: TabsProps) {\n  return (\n    <TabsContext.Provider value={{ variant, animated }}>\n      <BaseTabs.Root\n        data-slot=\"tabs\"\n        className={mergeClassName(tabs().root(), className)}\n        {...props}\n      >\n        {children}\n      </BaseTabs.Root>\n    </TabsContext.Provider>\n  );\n}\n\ntype TabsListProps = BaseTabs.List.Props;\n\nfunction TabsList({ className, ...props }: TabsListProps) {\n  const { variant } = useTabs();\n\n  return (\n    <BaseTabs.List\n      data-slot=\"tabs-list\"\n      className={mergeClassName(tabs({ variant }).list(), className)}\n      {...props}\n    />\n  );\n}\n\ntype TabsTabProps = BaseTabs.Tab.Props;\n\nfunction TabsTab({ className, ...props }: TabsTabProps) {\n  return (\n    <BaseTabs.Tab\n      data-slot=\"tabs-tab\"\n      className={mergeClassName(tabs().tab(), className)}\n      {...props}\n    />\n  );\n}\n\ntype TabsIndicatorProps = BaseTabs.Indicator.Props;\n\nfunction TabsIndicator({ className, ...props }: TabsIndicatorProps) {\n  const { variant } = useTabs();\n\n  return (\n    <BaseTabs.Indicator\n      data-slot=\"tabs-indicator\"\n      className={mergeClassName(tabs({ variant }).indicator(), className)}\n      {...props}\n    />\n  );\n}\n\ntype TabsPanelProps = BaseTabs.Panel.Props;\n\nfunction TabsPanel({ className, ...props }: TabsPanelProps) {\n  const { animated } = useTabs();\n\n  return (\n    <BaseTabs.Panel\n      data-slot=\"tabs-panel\"\n      className={mergeClassName(tabs({ animated }).panel(), className)}\n      {...props}\n    />\n  );\n}\n\nexport { Tabs, TabsList, TabsTab, TabsIndicator, TabsPanel };\n",
+      "type": "registry:ui",
+      "target": "@ui/tabs/tabs.tsx"
+    },
+    {
+      "path": "registry/sector23/ui/tabs/tabs.styles.ts",
+      "content": "import type { VariantProps } from \"tailwind-variants\";\n\nimport { tv } from \"tailwind-variants\";\n\nconst tabs = tv({\n  slots: {\n    root: \"flex data-[orientation=horizontal]:flex-col data-[orientation=vertical]:flex-row\",\n    list: [\n      \"relative z-1 flex h-9 w-fit items-center\",\n      \"data-[orientation=horizontal]:mb-1.5 data-[orientation=horizontal]:flex-row\",\n      \"data-[orientation=vertical]:me-1.5 data-[orientation=vertical]:h-full data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch\",\n    ],\n    tab: [\n      \"flex shrink-0 items-center justify-center gap-2 rounded-sm border border-transparent px-2.5 text-sm font-medium whitespace-nowrap text-muted-foreground transition-[color,background-color,border-color,opacity,box-shadow] duration-150 ease-default outline-none select-none\",\n      \"hover:text-accent-foreground\",\n      \"focus-visible:border-ring focus-visible:text-accent-foreground focus-visible:ring-3 focus-visible:ring-ring/40\",\n      \"has-data-[inline=end]:pe-2\",\n      \"has-data-[inline=start]:ps-2\",\n      \"data-active:text-accent-foreground\",\n      \"data-disabled:pointer-events-none data-disabled:opacity-50\",\n      \"data-[orientation=horizontal]:h-full\",\n      \"data-[orientation=vertical]:h-9 data-[orientation=vertical]:w-full\",\n      \"[&_svg]:pointer-events-none [&_svg]:shrink-0\",\n      \"[&_svg:not([class*='size-'])]:size-3.5\",\n    ],\n    indicator: \"absolute inset-s-0 -z-1\",\n    panel: [\n      \"col-start-1 row-start-1 rounded-lg border border-border bg-card p-3 text-sm text-card-foreground duration-150 ease-default outline-none\",\n      \"focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/40\",\n      \"data-[orientation=vertical]:h-fit\",\n      \"[[hidden]]:hidden\",\n    ],\n  },\n  variants: {\n    variant: {\n      default: {\n        list: \"rounded-lg border border-border p-1\",\n        indicator: [\n          \"h-(--active-tab-height) w-(--active-tab-width) rounded-sm border border-border bg-accent shadow-sm duration-150 ease-emphasized\",\n          \"data-[orientation=horizontal]:translate-x-(--active-tab-left)\",\n          \"data-[orientation=vertical]:inset-s-auto data-[orientation=vertical]:top-0 data-[orientation=vertical]:translate-y-(--active-tab-top)\",\n          \"motion-safe:transition-[translate,width,box-shadow]\",\n          \"motion-reduce:transition-none\",\n        ],\n      },\n      line: {\n        list: \"border-border data-[orientation=horizontal]:border-b data-[orientation=vertical]:border-e\",\n        indicator: [\n          \"bg-primary duration-150 ease-emphasized\",\n          \"data-[orientation=horizontal]:bottom-0 data-[orientation=horizontal]:h-0.5 data-[orientation=horizontal]:w-(--active-tab-width) data-[orientation=horizontal]:translate-x-(--active-tab-left)\",\n          \"data-[orientation=vertical]:inset-s-auto data-[orientation=vertical]:inset-e-0 data-[orientation=vertical]:h-(--active-tab-height) data-[orientation=vertical]:w-0.5 data-[orientation=vertical]:translate-y-(--active-tab-top)\",\n          \"motion-safe:transition-[translate,width]\",\n          \"motion-reduce:transition-none\",\n        ],\n      },\n    },\n    animated: {\n      false: {\n        panel: \"transition-[border-color,box-shadow]\",\n      },\n      true: {\n        panel: [\n          \"overflow-clip transition-[border-color,box-shadow] duration-150 ease-default\",\n          \"*:transition-[translate,opacity] *:duration-[200ms,150ms] *:ease-emphasized\",\n          \"data-ending-style:*:opacity-0 data-starting-style:*:opacity-0\",\n          \"motion-safe:data-ending-style:data-[activation-direction=down]:*:-translate-y-1/2\",\n          \"motion-safe:data-starting-style:data-[activation-direction=down]:*:translate-y-1/2\",\n          \"motion-safe:data-ending-style:data-[activation-direction=left]:*:translate-x-1/2\",\n          \"motion-safe:data-starting-style:data-[activation-direction=left]:*:-translate-x-1/2\",\n          \"motion-safe:data-ending-style:data-[activation-direction=right]:*:-translate-x-1/2\",\n          \"motion-safe:data-starting-style:data-[activation-direction=right]:*:translate-x-1/2\",\n          \"motion-safe:data-ending-style:data-[activation-direction=up]:*:translate-y-1/2\",\n          \"motion-safe:data-starting-style:data-[activation-direction=up]:*:-translate-y-1/2\",\n        ],\n      },\n    },\n  },\n  defaultVariants: {\n    variant: \"default\",\n    animated: false,\n  },\n});\n\ntype TabsVariantProps = VariantProps<typeof tabs>;\n\nexport { tabs };\nexport type { TabsVariantProps };\n",
+      "type": "registry:ui",
+      "target": "@ui/tabs/tabs.styles.ts"
+    },
+    {
+      "path": "registry/sector23/ui/tabs/index.ts",
+      "content": "export { Tabs, TabsList, TabsTab, TabsIndicator, TabsPanel } from \"./tabs\";\n",
+      "type": "registry:ui",
+      "target": "@ui/tabs/index.ts"
+    }
+  ],
+  "cssVars": {
+    "theme": {
+      "ease-default": "cubic-bezier(0.9, 0, 0.1, 1)",
+      "ease-emphasized": "cubic-bezier(0.36, 0, 0.64, 1)"
+    }
+  },
+  "type": "registry:ui"
+}

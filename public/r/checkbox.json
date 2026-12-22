@@ -1,0 +1,41 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "checkbox",
+  "title": "Checkbox",
+  "description": "A control for selecting an option that can be checked or unchecked.",
+  "dependencies": [
+    "@base-ui/react@^1.10.0",
+    "tailwind-variants@^4.1.0",
+    "lucide-react@^1.95.0"
+  ],
+  "registryDependencies": [
+    "@sector23/merge-tv"
+  ],
+  "files": [
+    {
+      "path": "registry/sector23/ui/checkbox/checkbox.tsx",
+      "content": "\"use client\";\n\nimport { Checkbox as BaseCheckbox } from \"@base-ui/react\";\nimport { Check, Minus } from \"lucide-react\";\nimport { useState } from \"react\";\n\nimport { mergeClassName } from \"@/lib/merge-tv\";\n\nimport { checkbox } from \"./checkbox.styles\";\n\ntype CheckboxProps = BaseCheckbox.Root.Props;\n\nfunction Checkbox({ className, ...props }: CheckboxProps) {\n  return (\n    <BaseCheckbox.Root\n      data-slot=\"checkbox\"\n      className={mergeClassName(checkbox().root(), className)}\n      {...props}\n    />\n  );\n}\n\nfunction CheckboxIndicatorIcon({\n  checked,\n  indeterminate,\n}: {\n  checked: boolean;\n  indeterminate: boolean;\n}) {\n  const [lastIcon, setLastIcon] = useState<\"check\" | \"minus\">(indeterminate ? \"minus\" : \"check\");\n\n  if (indeterminate && lastIcon !== \"minus\") {\n    setLastIcon(\"minus\");\n  } else if (checked && !indeterminate && lastIcon !== \"check\") {\n    setLastIcon(\"check\");\n  }\n\n  const icon = indeterminate ? \"minus\" : checked ? \"check\" : lastIcon;\n\n  return icon === \"minus\" ? <Minus /> : <Check />;\n}\n\ntype CheckboxIndicatorProps = BaseCheckbox.Indicator.Props;\n\nfunction CheckboxIndicator({ className, children, render, ...props }: CheckboxIndicatorProps) {\n  return (\n    <BaseCheckbox.Indicator\n      data-slot=\"checkbox-indicator\"\n      className={mergeClassName(checkbox().indicator(), className)}\n      render={\n        render ??\n        (children == null\n          ? (indicatorProps, state) => (\n              <span {...indicatorProps}>\n                <CheckboxIndicatorIcon\n                  checked={state.checked}\n                  indeterminate={state.indeterminate}\n                />\n              </span>\n            )\n          : undefined)\n      }\n      {...props}\n    >\n      {children}\n    </BaseCheckbox.Indicator>\n  );\n}\n\nexport { Checkbox, CheckboxIndicator };\n",
+      "type": "registry:ui",
+      "target": "@ui/checkbox/checkbox.tsx"
+    },
+    {
+      "path": "registry/sector23/ui/checkbox/checkbox.styles.ts",
+      "content": "import { tv } from \"tailwind-variants\";\n\nconst checkbox = tv({\n  slots: {\n    root: [\n      \"flex size-4.5 shrink-0 items-center justify-center rounded-sm border shadow-sm transition-[color,background-color,border-color,box-shadow,opacity] duration-150 ease-default outline-none\",\n      \"focus-visible:ring-3 focus-visible:ring-ring/40\",\n      \"data-checked:bg-primary data-checked:text-primary-foreground\",\n      \"data-disabled:opacity-50\",\n      \"data-indeterminate:bg-primary data-indeterminate:text-primary-foreground\",\n      \"focus-visible:data-invalid:ring-destructive/40\",\n      \"data-unchecked:border-input\",\n      \"[[data-checked],[data-indeterminate]]:border-primary\",\n      \"focus-visible:[[data-checked],[data-unchecked],[data-indeterminate]]:border-ring\",\n      \"not-data-disabled:data-invalid:[[data-checked],[data-unchecked],[data-indeterminate]]:border-destructive\",\n    ],\n    indicator: [\n      \"flex transition-[opacity,scale] duration-200 ease-emphasized\",\n      \"data-ending-style:opacity-0\",\n      \"data-starting-style:opacity-0\",\n      \"data-unchecked:opacity-0\",\n      \"motion-safe:data-unchecked:scale-95\",\n      \"motion-safe:data-ending-style:scale-95\",\n      \"motion-safe:data-starting-style:scale-95\",\n      \"motion-reduce:transition-opacity\",\n      \"[&_svg]:shrink-0\",\n      \"[&_svg:not([class*='size-'])]:size-3.5\",\n    ],\n  },\n});\n\nexport { checkbox };\n",
+      "type": "registry:ui",
+      "target": "@ui/checkbox/checkbox.styles.ts"
+    },
+    {
+      "path": "registry/sector23/ui/checkbox/index.ts",
+      "content": "export { Checkbox, CheckboxIndicator } from \"./checkbox\";\n",
+      "type": "registry:ui",
+      "target": "@ui/checkbox/index.ts"
+    }
+  ],
+  "cssVars": {
+    "theme": {
+      "ease-default": "cubic-bezier(0.9, 0, 0.1, 1)",
+      "ease-emphasized": "cubic-bezier(0.36, 0, 0.64, 1)"
+    }
+  },
+  "type": "registry:ui"
+}

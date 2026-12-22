@@ -1,0 +1,39 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "input",
+  "title": "Input",
+  "description": "A field for entering and editing a single line of text.",
+  "dependencies": [
+    "@base-ui/react@^1.10.0",
+    "tailwind-variants@^4.1.0"
+  ],
+  "registryDependencies": [
+    "@sector23/merge-tv"
+  ],
+  "files": [
+    {
+      "path": "registry/sector23/ui/input/input.tsx",
+      "content": "\"use client\";\n\nimport { Input as BaseInput } from \"@base-ui/react\";\n\nimport { mergeClassName } from \"@/lib/merge-tv\";\n\nimport type { InputVariantProps } from \"./input.styles\";\n\nimport { input } from \"./input.styles\";\n\ntype InputProps = Omit<BaseInput.Props, \"size\"> & InputVariantProps;\n\nfunction Input({ size, className, ...props }: InputProps) {\n  return (\n    <BaseInput\n      data-slot=\"input\"\n      className={mergeClassName(input({ size }), className)}\n      {...props}\n    />\n  );\n}\n\nexport { Input };\n",
+      "type": "registry:ui",
+      "target": "@ui/input/input.tsx"
+    },
+    {
+      "path": "registry/sector23/ui/input/input.styles.ts",
+      "content": "import type { VariantProps } from \"tailwind-variants\";\n\nimport { tv } from \"tailwind-variants\";\n\nconst input = tv({\n  base: [\n    \"inline-flex w-full min-w-0 items-center rounded-md border border-input font-normal text-foreground shadow-md transition-[color,background-color,border-color,box-shadow,opacity] duration-150 ease-default outline-none\",\n    \"file:rounded-sm file:bg-muted file:px-1 file:font-medium file:text-foreground\",\n    \"placeholder:text-muted-foreground\",\n    \"focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/40\",\n    \"data-disabled:cursor-default data-disabled:opacity-50\",\n    \"not-data-disabled:data-invalid:border-destructive\",\n    \"focus-visible:data-invalid:ring-destructive/40\",\n    \"any-pointer-coarse:text-base\",\n    \"[[type=file]]:py-1.75 [[type=file]]:text-muted-foreground\",\n  ],\n  variants: {\n    size: {\n      small: \"h-8 px-2 text-xs file:me-1.5 [[type=file]]:text-xs\",\n      medium: \"h-9 px-2.5 text-sm file:me-2 [[type=file]]:text-sm\",\n      large: \"h-10 px-3 text-base file:me-2.5 [[type=file]]:text-base\",\n    },\n  },\n  defaultVariants: {\n    size: \"medium\",\n  },\n});\n\ntype InputVariantProps = VariantProps<typeof input>;\n\nexport { input };\nexport type { InputVariantProps };\n",
+      "type": "registry:ui",
+      "target": "@ui/input/input.styles.ts"
+    },
+    {
+      "path": "registry/sector23/ui/input/index.ts",
+      "content": "export { Input } from \"./input\";\n",
+      "type": "registry:ui",
+      "target": "@ui/input/index.ts"
+    }
+  ],
+  "cssVars": {
+    "theme": {
+      "ease-default": "cubic-bezier(0.9, 0, 0.1, 1)"
+    }
+  },
+  "type": "registry:ui"
+}

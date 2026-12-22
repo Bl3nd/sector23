@@ -1,0 +1,39 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "slider",
+  "title": "Slider",
+  "description": "A control for selecting a value within a range.",
+  "dependencies": [
+    "@base-ui/react@^1.10.0",
+    "tailwind-variants@^4.1.0"
+  ],
+  "registryDependencies": [
+    "@sector23/merge-tv"
+  ],
+  "files": [
+    {
+      "path": "registry/sector23/ui/slider/slider.tsx",
+      "content": "\"use client\";\n\nimport { Slider as BaseSlider } from \"@base-ui/react\";\nimport { createContext, useContext } from \"react\";\n\nimport { mergeClassName } from \"@/lib/merge-tv\";\n\nimport type { SliderVariantProps } from \"./slider.styles\";\n\nimport { slider } from \"./slider.styles\";\n\ntype SliderContext = SliderVariantProps;\n\nconst SliderContext = createContext<SliderContext>({\n  size: \"medium\",\n});\n\nfunction useSlider() {\n  return useContext(SliderContext);\n}\n\ntype SliderProps<Value extends number | readonly number[] = number | readonly number[]> =\n  BaseSlider.Root.Props<Value>;\n\nfunction Slider<Value extends number | readonly number[] = number | readonly number[]>({\n  size,\n  className,\n  children,\n  ...props\n}: SliderProps<Value> & SliderVariantProps) {\n  return (\n    <SliderContext.Provider value={{ size }}>\n      <BaseSlider.Root<Value>\n        data-slot=\"slider\"\n        className={mergeClassName(slider().root(), className)}\n        {...props}\n      >\n        {children}\n      </BaseSlider.Root>\n    </SliderContext.Provider>\n  );\n}\n\ntype SliderLabelProps = BaseSlider.Label.Props;\n\nfunction SliderLabel({ className, ...props }: SliderLabelProps) {\n  return (\n    <BaseSlider.Label\n      data-slot=\"slider-label\"\n      className={mergeClassName(slider().label(), className)}\n      {...props}\n    />\n  );\n}\n\ntype SliderValueProps = BaseSlider.Value.Props;\n\nfunction SliderValue({ className, ...props }: SliderValueProps) {\n  return (\n    <BaseSlider.Value\n      data-slot=\"slider-value\"\n      className={mergeClassName(slider().value(), className)}\n      {...props}\n    />\n  );\n}\n\ntype SliderControlProps = BaseSlider.Control.Props;\n\nfunction SliderControl({ className, ...props }: SliderControlProps) {\n  const { size } = useSlider();\n\n  return (\n    <BaseSlider.Control\n      data-slot=\"slider-control\"\n      className={mergeClassName(slider({ size }).control(), className)}\n      {...props}\n    />\n  );\n}\n\ntype SliderTrackProps = BaseSlider.Track.Props;\n\nfunction SliderTrack({ className, ...props }: SliderTrackProps) {\n  return (\n    <BaseSlider.Track\n      data-slot=\"slider-track\"\n      className={mergeClassName(slider().track(), className)}\n      {...props}\n    />\n  );\n}\n\ntype SliderIndicatorProps = BaseSlider.Indicator.Props;\n\nfunction SliderIndicator({ className, ...props }: SliderIndicatorProps) {\n  return (\n    <BaseSlider.Indicator\n      data-slot=\"slider-indicator\"\n      className={mergeClassName(slider().indicator(), className)}\n      {...props}\n    />\n  );\n}\n\ntype SliderThumbProps = BaseSlider.Thumb.Props;\n\nfunction SliderThumb({ className, ...props }: SliderThumbProps) {\n  const { size } = useSlider();\n\n  return (\n    <BaseSlider.Thumb\n      data-slot=\"slider-thumb\"\n      className={mergeClassName(slider({ size }).thumb(), className)}\n      {...props}\n    />\n  );\n}\n\nexport {\n  Slider,\n  SliderLabel,\n  SliderValue,\n  SliderControl,\n  SliderTrack,\n  SliderIndicator,\n  SliderThumb,\n};\n",
+      "type": "registry:ui",
+      "target": "@ui/slider/slider.tsx"
+    },
+    {
+      "path": "registry/sector23/ui/slider/slider.styles.ts",
+      "content": "import type { VariantProps } from \"tailwind-variants\";\n\nimport { tv } from \"tailwind-variants\";\n\nconst slider = tv({\n  slots: {\n    root: [\n      \"grid! grid-cols-[1fr_auto]\",\n      \"data-[orientation=horizontal]:gap-y-1.5\",\n      \"data-[orientation=vertical]:grid-rows-[1fr_auto] data-[orientation=vertical]:gap-x-1.5\",\n    ],\n    label: \"text-sm font-medium text-foreground select-none\",\n    value: [\n      \"self-end text-end text-sm text-foreground tabular-nums transition-[color,opacity] duration-150 ease-default\",\n      \"data-disabled:opacity-50\",\n      \"not-data-disabled:data-invalid:text-destructive\",\n    ],\n    control: [\n      \"flex touch-none items-center transition-opacity duration-150 ease-default select-none\",\n      \"data-disabled:opacity-50\",\n      \"data-[orientation=horizontal]:col-span-full\",\n      \"data-[orientation=vertical]:col-start-2 data-[orientation=vertical]:row-span-full\",\n    ],\n    track: [\n      \"rounded-full bg-muted select-none\",\n      \"data-[orientation=horizontal]:h-1 data-[orientation=horizontal]:w-full\",\n      \"data-[orientation=vertical]:h-full data-[orientation=vertical]:w-1\",\n    ],\n    indicator: \"rounded-[inherit] bg-primary select-none\",\n    thumb: [\n      \"rounded-full border border-input bg-primary transition-[background-color,border-color,box-shadow] duration-150 ease-default select-none\",\n      \"has-focus-visible:border-ring has-focus-visible:ring-3 has-focus-visible:ring-ring/40\",\n      \"not-data-disabled:data-invalid:border-destructive\",\n      \"has-focus-visible:data-invalid:ring-destructive/40\",\n    ],\n  },\n  variants: {\n    size: {\n      small: {\n        control: \"data-[orientation=horizontal]:py-1.5 data-[orientation=vertical]:px-1.5\",\n        thumb: \"size-4\",\n      },\n      medium: {\n        control: \"data-[orientation=horizontal]:py-1.75 data-[orientation=vertical]:px-1.75\",\n        thumb: \"size-4.5\",\n      },\n      large: {\n        control: \"data-[orientation=horizontal]:py-2 data-[orientation=vertical]:px-2\",\n        thumb: \"size-5\",\n      },\n    },\n  },\n  defaultVariants: {\n    size: \"medium\",\n  },\n});\n\ntype SliderVariantProps = VariantProps<typeof slider>;\n\nexport { slider };\nexport type { SliderVariantProps };\n",
+      "type": "registry:ui",
+      "target": "@ui/slider/slider.styles.ts"
+    },
+    {
+      "path": "registry/sector23/ui/slider/index.ts",
+      "content": "export {\n  Slider,\n  SliderLabel,\n  SliderValue,\n  SliderControl,\n  SliderTrack,\n  SliderIndicator,\n  SliderThumb,\n} from \"./slider\";\n",
+      "type": "registry:ui",
+      "target": "@ui/slider/index.ts"
+    }
+  ],
+  "cssVars": {
+    "theme": {
+      "ease-default": "cubic-bezier(0.9, 0, 0.1, 1)"
+    }
+  },
+  "type": "registry:ui"
+}

@@ -1,0 +1,34 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "menubar",
+  "title": "Menubar",
+  "description": "A bar of triggers that each open a menu.",
+  "dependencies": [
+    "@base-ui/react@^1.10.0",
+    "tailwind-variants@^4.1.0"
+  ],
+  "registryDependencies": [
+    "@sector23/merge-tv"
+  ],
+  "files": [
+    {
+      "path": "registry/sector23/ui/menubar/menubar.tsx",
+      "content": "\"use client\";\n\nimport { Menubar as BaseMenubar } from \"@base-ui/react\";\n\nimport { mergeClassName } from \"@/lib/merge-tv\";\n\nimport type { MenubarVariantProps } from \"./menubar.styles\";\n\nimport { menubar } from \"./menubar.styles\";\n\ntype MenubarProps = BaseMenubar.Props & MenubarVariantProps;\n\nfunction Menubar({ outline, className, ...props }: MenubarProps) {\n  return (\n    <BaseMenubar\n      data-slot=\"menubar\"\n      className={mergeClassName(menubar({ outline }), className)}\n      {...props}\n    />\n  );\n}\n\nexport { Menubar };\n",
+      "type": "registry:ui",
+      "target": "@ui/menubar/menubar.tsx"
+    },
+    {
+      "path": "registry/sector23/ui/menubar/menubar.styles.ts",
+      "content": "import type { VariantProps } from \"tailwind-variants\";\n\nimport { tv } from \"tailwind-variants\";\n\nconst menubar = tv({\n  base: [\n    \"flex items-center\",\n    \"data-[orientation=horizontal]:flex-row\",\n    \"data-[orientation=vertical]:h-full data-[orientation=vertical]:flex-col\",\n  ],\n  variants: {\n    outline: {\n      false: \"\",\n      true: [\n        \"h-9 rounded-lg border border-border p-1\",\n        \"**:data-slot:rounded-sm! **:data-slot:shadow-none\",\n        \"data-[orientation=horizontal]:**:data-slot:h-full!\",\n        \"data-[orientation=vertical]:**:data-slot:w-full!\",\n      ],\n    },\n  },\n  defaultVariants: {\n    outline: false,\n  },\n});\n\ntype MenubarVariantProps = VariantProps<typeof menubar>;\n\nexport { menubar };\nexport type { MenubarVariantProps };\n",
+      "type": "registry:ui",
+      "target": "@ui/menubar/menubar.styles.ts"
+    },
+    {
+      "path": "registry/sector23/ui/menubar/index.ts",
+      "content": "export { Menubar } from \"./menubar\";\n",
+      "type": "registry:ui",
+      "target": "@ui/menubar/index.ts"
+    }
+  ],
+  "type": "registry:ui"
+}

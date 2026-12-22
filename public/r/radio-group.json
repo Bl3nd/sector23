@@ -1,0 +1,40 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "radio-group",
+  "title": "Radio Group",
+  "description": "A group of options where only one can be selected.",
+  "dependencies": [
+    "@base-ui/react@^1.10.0",
+    "tailwind-variants@^4.1.0"
+  ],
+  "registryDependencies": [
+    "@sector23/merge-tv"
+  ],
+  "files": [
+    {
+      "path": "registry/sector23/ui/radio-group/radio-group.tsx",
+      "content": "\"use client\";\n\nimport { RadioGroup as BaseRadioGroup, Radio as BaseRadio } from \"@base-ui/react\";\n\nimport { mergeClassName } from \"@/lib/merge-tv\";\n\nimport { radioGroup } from \"./radio-group.styles\";\n\ntype RadioGroupProps<TValue = any> = BaseRadioGroup.Props<TValue>;\n\nfunction RadioGroup<TValue = any>({ className, ...props }: RadioGroupProps<TValue>) {\n  return (\n    <BaseRadioGroup<TValue>\n      data-slot=\"radio-group\"\n      className={mergeClassName(radioGroup().group(), className)}\n      {...props}\n    />\n  );\n}\n\ntype RadioProps<TValue = any> = BaseRadio.Root.Props<TValue>;\n\nfunction Radio<TValue = any>({ className, ...props }: RadioProps<TValue>) {\n  return (\n    <BaseRadio.Root<TValue>\n      data-slot=\"radio\"\n      className={mergeClassName(radioGroup().root(), className)}\n      {...props}\n    />\n  );\n}\n\ntype RadioIndicatorProps = BaseRadio.Indicator.Props;\n\nfunction RadioIndicator({ className, ...props }: RadioIndicatorProps) {\n  return (\n    <BaseRadio.Indicator\n      data-slot=\"radio-indicator\"\n      className={mergeClassName(radioGroup().indicator(), className)}\n      {...props}\n    />\n  );\n}\n\nexport { RadioGroup, Radio, RadioIndicator };\n",
+      "type": "registry:ui",
+      "target": "@ui/radio-group/radio-group.tsx"
+    },
+    {
+      "path": "registry/sector23/ui/radio-group/radio-group.styles.ts",
+      "content": "import { tv } from \"tailwind-variants\";\n\nconst radioGroup = tv({\n  slots: {\n    group: \"flex flex-col gap-1.5\",\n    root: [\n      \"flex size-4.5 items-center justify-center rounded-full border shadow-sm transition-[background-color,border-color,box-shadow,opacity] duration-150 ease-default outline-none\",\n      \"focus-visible:ring-3 focus-visible:ring-ring/40\",\n      \"data-checked:bg-primary\",\n      \"data-disabled:opacity-50\",\n      \"focus-visible:not-data-disabled:data-invalid:ring-destructive/40\",\n      \"data-unchecked:border-input\",\n      \"focus-visible:[[data-checked],[data-unchecked]]:border-ring\",\n      \"not-data-disabled:data-invalid:[[data-checked],[data-unchecked]]:border-destructive\",\n    ],\n    indicator: [\n      \"size-2.5 rounded-[inherit] transition-[opacity,scale] duration-200 ease-emphasized\",\n      \"data-checked:bg-primary-foreground\",\n      \"data-ending-style:opacity-0\",\n      \"data-starting-style:opacity-0\",\n      \"motion-safe:data-ending-style:scale-95\",\n      \"motion-safe:data-starting-style:scale-95\",\n      \"motion-reduce:transition-opacity\",\n    ],\n  },\n});\n\nexport { radioGroup };\n",
+      "type": "registry:ui",
+      "target": "@ui/radio-group/radio-group.styles.ts"
+    },
+    {
+      "path": "registry/sector23/ui/radio-group/index.ts",
+      "content": "export { RadioGroup, Radio, RadioIndicator } from \"./radio-group\";\n",
+      "type": "registry:ui",
+      "target": "@ui/radio-group/index.ts"
+    }
+  ],
+  "cssVars": {
+    "theme": {
+      "ease-default": "cubic-bezier(0.9, 0, 0.1, 1)",
+      "ease-emphasized": "cubic-bezier(0.36, 0, 0.64, 1)"
+    }
+  },
+  "type": "registry:ui"
+}

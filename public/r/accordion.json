@@ -1,0 +1,41 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "accordion",
+  "title": "Accordion",
+  "description": "A stack of sections that expand and collapse to show their content.",
+  "dependencies": [
+    "@base-ui/react@^1.10.0",
+    "tailwind-variants@^4.1.0",
+    "lucide-react@^1.95.0"
+  ],
+  "registryDependencies": [
+    "@sector23/merge-tv"
+  ],
+  "files": [
+    {
+      "path": "registry/sector23/ui/accordion/accordion.tsx",
+      "content": "\"use client\";\n\nimport type { ComponentProps, ReactElement } from \"react\";\n\nimport { Accordion as BaseAccordion } from \"@base-ui/react\";\nimport { ChevronDown } from \"lucide-react\";\nimport { createContext, useContext } from \"react\";\n\nimport { mergeClassName } from \"@/lib/merge-tv\";\n\nimport { accordion } from \"./accordion.styles\";\n\ntype AccordionIcon = ReactElement | null | false;\n\ntype AccordionContext = {\n  icon: AccordionIcon;\n};\n\nconst AccordionContext = createContext<AccordionContext>({\n  icon: <ChevronDown />,\n});\n\nfunction useAccordion() {\n  return useContext(AccordionContext);\n}\n\ntype AccordionProps<TValue = any> = BaseAccordion.Root.Props<TValue> & {\n  icon?: AccordionIcon;\n};\n\nfunction Accordion<TValue = any>({\n  icon = <ChevronDown />,\n  className,\n  children,\n  ...props\n}: AccordionProps<TValue>) {\n  return (\n    <AccordionContext.Provider value={{ icon }}>\n      <BaseAccordion.Root<TValue>\n        data-slot=\"accordion\"\n        className={mergeClassName(accordion().root(), className)}\n        {...props}\n      >\n        {children}\n      </BaseAccordion.Root>\n    </AccordionContext.Provider>\n  );\n}\n\ntype AccordionItemProps = BaseAccordion.Item.Props;\n\nfunction AccordionItem({ className, ...props }: AccordionItemProps) {\n  return (\n    <BaseAccordion.Item\n      data-slot=\"accordion-item\"\n      className={mergeClassName(accordion().item(), className)}\n      {...props}\n    />\n  );\n}\n\ntype AccordionHeaderProps = BaseAccordion.Header.Props;\n\nfunction AccordionHeader({ className, ...props }: AccordionHeaderProps) {\n  return (\n    <BaseAccordion.Header\n      data-slot=\"accordion-header\"\n      className={mergeClassName(accordion().header(), className)}\n      {...props}\n    />\n  );\n}\n\ntype AccordionTriggerProps = BaseAccordion.Trigger.Props;\n\nfunction AccordionTrigger({ className, children, ...props }: AccordionTriggerProps) {\n  const { icon } = useAccordion();\n\n  return (\n    <BaseAccordion.Trigger\n      data-slot=\"accordion-trigger\"\n      className={mergeClassName(accordion().trigger(), className)}\n      {...props}\n    >\n      <span data-slot=\"accordion-trigger-content\" className={accordion().triggerContent()}>\n        {children}\n      </span>\n      {icon != null && icon !== false && (\n        <span\n          aria-hidden=\"true\"\n          data-slot=\"accordion-trigger-icon\"\n          className={accordion().triggerIcon()}\n        >\n          {icon}\n        </span>\n      )}\n    </BaseAccordion.Trigger>\n  );\n}\n\ntype AccordionPanelProps = BaseAccordion.Panel.Props & {\n  contentProps?: ComponentProps<\"div\">;\n};\n\nfunction AccordionPanel({ contentProps, className, children, ...props }: AccordionPanelProps) {\n  return (\n    <BaseAccordion.Panel\n      data-slot=\"accordion-panel\"\n      className={mergeClassName(accordion().panel(), className)}\n      {...props}\n    >\n      <div\n        data-slot=\"accordion-panel-content\"\n        className={accordion().panelContent({ className: contentProps?.className })}\n        {...contentProps}\n      >\n        {children}\n      </div>\n    </BaseAccordion.Panel>\n  );\n}\n\nexport { Accordion, AccordionItem, AccordionHeader, AccordionTrigger, AccordionPanel };\n",
+      "type": "registry:ui",
+      "target": "@ui/accordion/accordion.tsx"
+    },
+    {
+      "path": "registry/sector23/ui/accordion/accordion.styles.ts",
+      "content": "import { tv } from \"tailwind-variants\";\n\nconst accordion = tv({\n  slots: {\n    root: \"flex flex-col\",\n    item: \"flex flex-col border-border not-last:border-b\",\n    header: \"\",\n    trigger: [\n      \"group flex w-full shrink-0 items-start justify-between rounded-md border border-transparent py-2 transition-[border-color,box-shadow,opacity] duration-150 ease-default outline-none\",\n      \"hover:underline hover:underline-offset-4\",\n      \"focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/40\",\n      \"data-disabled:pointer-events-none data-disabled:opacity-50\",\n      \"[&_svg]:pointer-events-none [&_svg]:shrink-0\",\n      \"[&_svg:not([class*='size-'])]:size-3.5\",\n    ],\n    triggerContent: [\n      \"flex items-start gap-2 text-start text-sm font-medium text-foreground\",\n      \"[&>svg]:mt-[calc((1.5lh-1.5rem)/2)]\",\n    ],\n    triggerIcon: [\n      \"mt-[calc((1lh-1rem)/2)]\",\n      \"[&>svg]:transition-transform [&>svg]:duration-150 [&>svg]:ease-emphasized\",\n      \"motion-reduce:[&>svg]:transition-none\",\n      \"group-data-panel-open:[&>svg:not([class*='rotate-'])]:rotate-180\",\n    ],\n    panel: [\n      \"h-(--accordion-panel-height) overflow-hidden text-sm text-muted-foreground transition-[height,opacity] duration-150 ease-emphasized\",\n      \"data-ending-style:h-0 data-ending-style:opacity-0\",\n      \"data-starting-style:h-0 data-starting-style:opacity-0\",\n      \"motion-reduce:transition-none\",\n    ],\n    panelContent: \"mb-2\",\n  },\n});\n\nexport { accordion };\n",
+      "type": "registry:ui",
+      "target": "@ui/accordion/accordion.styles.ts"
+    },
+    {
+      "path": "registry/sector23/ui/accordion/index.ts",
+      "content": "export {\n  Accordion,\n  AccordionItem,\n  AccordionHeader,\n  AccordionTrigger,\n  AccordionPanel,\n} from \"./accordion\";\n",
+      "type": "registry:ui",
+      "target": "@ui/accordion/index.ts"
+    }
+  ],
+  "cssVars": {
+    "theme": {
+      "ease-default": "cubic-bezier(0.9, 0, 0.1, 1)",
+      "ease-emphasized": "cubic-bezier(0.36, 0, 0.64, 1)"
+    }
+  },
+  "type": "registry:ui"
+}

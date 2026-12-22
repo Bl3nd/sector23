@@ -1,0 +1,39 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "progress",
+  "title": "Progress",
+  "description": "A bar that shows the status of a task that takes a long time.",
+  "dependencies": [
+    "@base-ui/react@^1.10.0",
+    "tailwind-variants@^4.1.0"
+  ],
+  "registryDependencies": [
+    "@sector23/merge-tv"
+  ],
+  "files": [
+    {
+      "path": "registry/sector23/ui/progress/progress.tsx",
+      "content": "\"use client\";\n\nimport { Progress as BaseProgress } from \"@base-ui/react\";\n\nimport { mergeClassName } from \"@/lib/merge-tv\";\n\nimport { progress } from \"./progress.styles\";\n\ntype ProgressProps = BaseProgress.Root.Props;\n\nfunction Progress({ className, ...props }: ProgressProps) {\n  return (\n    <BaseProgress.Root\n      data-slot=\"progress-root\"\n      className={mergeClassName(progress().root(), className)}\n      {...props}\n    />\n  );\n}\n\ntype ProgressTrackProps = BaseProgress.Track.Props;\n\nfunction ProgressTrack({ className, ...props }: ProgressTrackProps) {\n  return (\n    <BaseProgress.Track\n      data-slot=\"progress-track\"\n      className={mergeClassName(progress().track(), className)}\n      {...props}\n    />\n  );\n}\n\ntype ProgressIndicatorProps = BaseProgress.Indicator.Props;\n\nfunction ProgressIndicator({ className, ...props }: ProgressIndicatorProps) {\n  return (\n    <BaseProgress.Indicator\n      data-slot=\"progress-indicator\"\n      className={mergeClassName(progress().indicator(), className)}\n      {...props}\n    />\n  );\n}\n\ntype ProgressValueProps = BaseProgress.Value.Props;\n\nfunction ProgressValue({ className, ...props }: ProgressValueProps) {\n  return (\n    <BaseProgress.Value\n      data-slot=\"progress-value\"\n      className={mergeClassName(progress().value(), className)}\n      {...props}\n    />\n  );\n}\n\ntype ProgressLabelProps = BaseProgress.Label.Props;\n\nfunction ProgressLabel({ className, ...props }: ProgressLabelProps) {\n  return (\n    <BaseProgress.Label\n      data-slot=\"progress-label\"\n      className={mergeClassName(progress().label(), className)}\n      {...props}\n    />\n  );\n}\n\nexport { Progress, ProgressTrack, ProgressIndicator, ProgressValue, ProgressLabel };\n",
+      "type": "registry:ui",
+      "target": "@ui/progress/progress.tsx"
+    },
+    {
+      "path": "registry/sector23/ui/progress/progress.styles.ts",
+      "content": "import { tv } from \"tailwind-variants\";\n\nconst progress = tv({\n  slots: {\n    root: \"grid grid-cols-[1fr_auto] gap-y-1.5\",\n    track: [\n      \"col-span-full h-1 w-full overflow-hidden rounded-full bg-muted\",\n      \"motion-safe:data-indeterminate:animate-[pulse_2s_var(--ease-emphasized)_infinite]\",\n    ],\n    indicator: [\n      \"bg-primary transition-[width,opacity] duration-200 ease-emphasized\",\n      \"data-progressing:opacity-60\",\n      \"motion-reduce:transition-none\",\n    ],\n    value: \"text-end text-sm text-foreground tabular-nums\",\n    label: \"text-sm font-medium text-foreground\",\n  },\n});\n\nexport { progress };\n",
+      "type": "registry:ui",
+      "target": "@ui/progress/progress.styles.ts"
+    },
+    {
+      "path": "registry/sector23/ui/progress/index.ts",
+      "content": "export {\n  Progress,\n  ProgressTrack,\n  ProgressIndicator,\n  ProgressValue,\n  ProgressLabel,\n} from \"./progress\";\n",
+      "type": "registry:ui",
+      "target": "@ui/progress/index.ts"
+    }
+  ],
+  "cssVars": {
+    "theme": {
+      "ease-emphasized": "cubic-bezier(0.36, 0, 0.64, 1)"
+    }
+  },
+  "type": "registry:ui"
+}

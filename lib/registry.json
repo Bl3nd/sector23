@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "merge-tv",
+      "type": "registry:lib",
+      "title": "Merge TV",
+      "description": "Merges tailwind-variants class names with caller className values, including function classNames.",
+      "dependencies": ["tailwind-variants@^4.1.0"],
+      "files": [
+        {
+          "path": "merge-tv.ts",
+          "type": "registry:lib",
+          "target": "@lib/merge-tv.ts"
+        }
+      ]
+    }
+  ]
+}

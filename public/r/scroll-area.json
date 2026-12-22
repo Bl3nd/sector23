@@ -1,0 +1,39 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "scroll-area",
+  "title": "Scroll Area",
+  "description": "A container that scrolls overflowing content with custom scrollbars.",
+  "dependencies": [
+    "@base-ui/react@^1.10.0",
+    "tailwind-variants@^4.1.0"
+  ],
+  "registryDependencies": [
+    "@sector23/merge-tv"
+  ],
+  "files": [
+    {
+      "path": "registry/sector23/ui/scroll-area/scroll-area.tsx",
+      "content": "\"use client\";\n\nimport { ScrollArea as BaseScrollArea } from \"@base-ui/react\";\nimport { createContext, useContext } from \"react\";\n\nimport { mergeClassName } from \"@/lib/merge-tv\";\n\nimport type { ScrollAreaVariantProps } from \"./scroll-area.styles\";\n\nimport { scrollArea } from \"./scroll-area.styles\";\n\ntype ScrollAreaContext = ScrollAreaVariantProps;\n\nconst ScrollAreaContext = createContext<ScrollAreaContext>({\n  gradient: false,\n});\n\nfunction useScrollArea() {\n  return useContext(ScrollAreaContext);\n}\n\ntype ScrollAreaProps = BaseScrollArea.Root.Props;\n\nfunction ScrollArea({\n  gradient,\n  className,\n  children,\n  ...props\n}: ScrollAreaProps & ScrollAreaVariantProps) {\n  return (\n    <ScrollAreaContext.Provider value={{ gradient }}>\n      <BaseScrollArea.Root\n        data-slot=\"scroll-area\"\n        className={mergeClassName(scrollArea({ gradient }).root(), className)}\n        {...props}\n      >\n        {children}\n      </BaseScrollArea.Root>\n    </ScrollAreaContext.Provider>\n  );\n}\n\ntype ScrollAreaViewportProps = BaseScrollArea.Viewport.Props;\n\nfunction ScrollAreaViewport({ className, ...props }: ScrollAreaViewportProps) {\n  const { gradient } = useScrollArea();\n\n  return (\n    <BaseScrollArea.Viewport\n      data-slot=\"scroll-area-viewport\"\n      className={mergeClassName(scrollArea({ gradient }).viewport(), className)}\n      {...props}\n    />\n  );\n}\n\ntype ScrollAreaContentProps = BaseScrollArea.Content.Props;\n\nfunction ScrollAreaContent({ className, ...props }: ScrollAreaContentProps) {\n  return (\n    <BaseScrollArea.Content\n      data-slot=\"scroll-area-content\"\n      className={mergeClassName(scrollArea().content(), className)}\n      {...props}\n    />\n  );\n}\n\ntype ScrollAreaScrollbarProps = BaseScrollArea.Scrollbar.Props;\n\nfunction ScrollAreaScrollbar({ className, ...props }: ScrollAreaScrollbarProps) {\n  return (\n    <BaseScrollArea.Scrollbar\n      data-slot=\"scroll-area-scrollbar\"\n      className={mergeClassName(scrollArea().scrollbar(), className)}\n      {...props}\n    />\n  );\n}\n\ntype ScrollAreaThumbProps = BaseScrollArea.Thumb.Props;\n\nfunction ScrollAreaThumb({ className, ...props }: ScrollAreaThumbProps) {\n  return (\n    <BaseScrollArea.Thumb\n      data-slot=\"scroll-area-thumb\"\n      className={mergeClassName(scrollArea().thumb(), className)}\n      {...props}\n    />\n  );\n}\n\ntype ScrollAreaCornerProps = BaseScrollArea.Corner.Props;\n\nfunction ScrollAreaCorner({ className, ...props }: ScrollAreaCornerProps) {\n  return (\n    <BaseScrollArea.Corner\n      data-slot=\"scroll-area-corner\"\n      className={mergeClassName(scrollArea().corner(), className)}\n      {...props}\n    />\n  );\n}\n\nexport {\n  ScrollArea,\n  ScrollAreaViewport,\n  ScrollAreaContent,\n  ScrollAreaScrollbar,\n  ScrollAreaThumb,\n  ScrollAreaCorner,\n};\n",
+      "type": "registry:ui",
+      "target": "@ui/scroll-area/scroll-area.tsx"
+    },
+    {
+      "path": "registry/sector23/ui/scroll-area/scroll-area.styles.ts",
+      "content": "import type { VariantProps } from \"tailwind-variants\";\n\nimport { tv } from \"tailwind-variants\";\n\nconst scrollArea = tv({\n  slots: {\n    root: \"\",\n    viewport: \"h-full outline-none\",\n    content: \"flex flex-col gap-3 p-3 text-sm leading-relaxed text-foreground\",\n    scrollbar: [\n      \"pointer-events-none relative m-px flex rounded-full bg-border opacity-0 transition-opacity duration-150 ease-default\",\n      \"data-hovering:pointer-events-auto data-hovering:opacity-100\",\n      \"data-scrolling:pointer-events-auto data-scrolling:opacity-100 data-scrolling:duration-0\",\n      \"data-[orientation=horizontal]:h-1\",\n      \"data-[orientation=vertical]:w-1\",\n    ],\n    thumb: \"w-full rounded-[inherit] bg-primary\",\n    corner: \"\",\n  },\n  variants: {\n    gradient: {\n      false: {\n        viewport: [\n          \"border border-transparent\",\n          \"focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/40\",\n        ],\n      },\n      true: {\n        root: [\n          \"border border-transparent\",\n          \"has-[>_:first-child:focus-visible]:border-ring has-[>_:first-child:focus-visible]:ring-3 has-[>_:first-child:focus-visible]:ring-ring/40\",\n        ],\n        viewport:\n          \"mask-linear-[to_bottom,transparent_0,black_min(40px,var(--scroll-area-overflow-y-start)),black_calc(100%-min(40px,var(--scroll-area-overflow-y-end,40px))),transparent_100%] mask-no-repeat\",\n      },\n    },\n  },\n  defaultVariants: {\n    gradient: false,\n  },\n});\n\ntype ScrollAreaVariantProps = VariantProps<typeof scrollArea>;\n\nexport { scrollArea };\nexport type { ScrollAreaVariantProps };\n",
+      "type": "registry:ui",
+      "target": "@ui/scroll-area/scroll-area.styles.ts"
+    },
+    {
+      "path": "registry/sector23/ui/scroll-area/index.ts",
+      "content": "export {\n  ScrollArea,\n  ScrollAreaViewport,\n  ScrollAreaContent,\n  ScrollAreaScrollbar,\n  ScrollAreaThumb,\n  ScrollAreaCorner,\n} from \"./scroll-area\";\n",
+      "type": "registry:ui",
+      "target": "@ui/scroll-area/index.ts"
+    }
+  ],
+  "cssVars": {
+    "theme": {
+      "ease-default": "cubic-bezier(0.9, 0, 0.1, 1)"
+    }
+  },
+  "type": "registry:ui"
+}

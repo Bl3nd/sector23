@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "label",
+  "title": "Label",
+  "description": "A text element that names a form control.",
+  "dependencies": [
+    "@base-ui/react@^1.10.0",
+    "tailwind-variants@^4.1.0"
+  ],
+  "files": [
+    {
+      "path": "registry/sector23/ui/label/label.tsx",
+      "content": "import { mergeProps, useRender } from \"@base-ui/react\";\n\nimport { label } from \"./label.styles\";\n\ntype LabelProps = useRender.ComponentProps<\"label\">;\n\nfunction Label({ className, render, ...props }: LabelProps) {\n  const defaultProps = {\n    className: label({ className }),\n    \"data-slot\": \"label\",\n  };\n\n  const element = useRender({\n    defaultTagName: \"label\",\n    render,\n    props: mergeProps<\"label\">(defaultProps, props),\n  });\n\n  return element;\n}\n\nexport { Label };\n",
+      "type": "registry:ui",
+      "target": "@ui/label/label.tsx"
+    },
+    {
+      "path": "registry/sector23/ui/label/label.styles.ts",
+      "content": "import { tv } from \"tailwind-variants\";\n\nconst label = tv({\n  base: \"text-sm font-medium text-foreground select-none\",\n});\n\nexport { label };\n",
+      "type": "registry:ui",
+      "target": "@ui/label/label.styles.ts"
+    },
+    {
+      "path": "registry/sector23/ui/label/index.ts",
+      "content": "export { Label } from \"./label\";\n",
+      "type": "registry:ui",
+      "target": "@ui/label/index.ts"
+    }
+  ],
+  "type": "registry:ui"
+}

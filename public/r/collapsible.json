@@ -1,0 +1,39 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "collapsible",
+  "title": "Collapsible",
+  "description": "A section that expands and collapses to show its content.",
+  "dependencies": [
+    "@base-ui/react@^1.10.0",
+    "tailwind-variants@^4.1.0"
+  ],
+  "registryDependencies": [
+    "@sector23/merge-tv"
+  ],
+  "files": [
+    {
+      "path": "registry/sector23/ui/collapsible/collapsible.tsx",
+      "content": "\"use client\";\n\nimport type { ComponentProps } from \"react\";\n\nimport { Collapsible as BaseCollapsible } from \"@base-ui/react\";\n\nimport { mergeClassName } from \"@/lib/merge-tv\";\n\nimport { collapsible } from \"./collapsible.styles\";\n\ntype CollapsibleProps = BaseCollapsible.Root.Props;\n\nfunction Collapsible({ className, ...props }: CollapsibleProps) {\n  return (\n    <BaseCollapsible.Root\n      data-slot=\"collapsible\"\n      className={mergeClassName(collapsible().root(), className)}\n      {...props}\n    />\n  );\n}\n\ntype CollapsibleTriggerProps = BaseCollapsible.Trigger.Props;\n\nfunction CollapsibleTrigger({ className, ...props }: CollapsibleTriggerProps) {\n  return (\n    <BaseCollapsible.Trigger\n      data-slot=\"collapsible-trigger\"\n      className={mergeClassName(collapsible().trigger(), className)}\n      {...props}\n    />\n  );\n}\n\ntype CollapsiblePanelProps = BaseCollapsible.Panel.Props & {\n  contentProps?: ComponentProps<\"div\">;\n};\n\nfunction CollapsiblePanel({ contentProps, className, children, ...props }: CollapsiblePanelProps) {\n  return (\n    <BaseCollapsible.Panel\n      data-slot=\"collapsible-panel\"\n      className={mergeClassName(collapsible().panel(), className)}\n      {...props}\n    >\n      <div\n        data-slot=\"collapsible-panel-content\"\n        className={collapsible().panelContent({ className: contentProps?.className })}\n        {...contentProps}\n      >\n        {children}\n      </div>\n    </BaseCollapsible.Panel>\n  );\n}\n\nexport { Collapsible, CollapsibleTrigger, CollapsiblePanel };\n",
+      "type": "registry:ui",
+      "target": "@ui/collapsible/collapsible.tsx"
+    },
+    {
+      "path": "registry/sector23/ui/collapsible/collapsible.styles.ts",
+      "content": "import { tv } from \"tailwind-variants\";\n\nconst collapsible = tv({\n  slots: {\n    root: \"\",\n    trigger: \"\",\n    panel: [\n      \"h-(--collapsible-panel-height) overflow-hidden transition-[height,opacity] duration-150 ease-emphasized\",\n      \"data-ending-style:h-0 data-ending-style:opacity-0\",\n      \"data-starting-style:h-0 data-starting-style:opacity-0\",\n      \"motion-reduce:transition-none\",\n    ],\n    panelContent: \"\",\n  },\n});\n\nexport { collapsible };\n",
+      "type": "registry:ui",
+      "target": "@ui/collapsible/collapsible.styles.ts"
+    },
+    {
+      "path": "registry/sector23/ui/collapsible/index.ts",
+      "content": "export { Collapsible, CollapsibleTrigger, CollapsiblePanel } from \"./collapsible\";\n",
+      "type": "registry:ui",
+      "target": "@ui/collapsible/index.ts"
+    }
+  ],
+  "cssVars": {
+    "theme": {
+      "ease-emphasized": "cubic-bezier(0.36, 0, 0.64, 1)"
+    }
+  },
+  "type": "registry:ui"
+}

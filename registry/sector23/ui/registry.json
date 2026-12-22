@@ -1,0 +1,1220 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "Accordion",
+      "description": "A stack of sections that expand and collapse to show their content.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "tailwind-variants@^4.1.0",
+        "lucide-react@^1.95.0"
+      ],
+      "registryDependencies": ["@sector23/merge-tv"],
+      "files": [
+        {
+          "path": "accordion/accordion.tsx",
+          "type": "registry:ui",
+          "target": "@ui/accordion/accordion.tsx"
+        },
+        {
+          "path": "accordion/accordion.styles.ts",
+          "type": "registry:ui",
+          "target": "@ui/accordion/accordion.styles.ts"
+        },
+        {
+          "path": "accordion/index.ts",
+          "type": "registry:ui",
+          "target": "@ui/accordion/index.ts"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "ease-default": "cubic-bezier(0.9, 0, 0.1, 1)",
+          "ease-emphasized": "cubic-bezier(0.36, 0, 0.64, 1)"
+        }
+      }
+    },
+    {
+      "name": "alert-dialog",
+      "type": "registry:ui",
+      "title": "Alert Dialog",
+      "description": "A modal that requires the user to confirm or cancel before continuing.",
+      "dependencies": ["@base-ui/react@^1.10.0", "tailwind-variants@^4.1.0"],
+      "registryDependencies": ["@sector23/merge-tv"],
+      "files": [
+        {
+          "path": "alert-dialog/alert-dialog.tsx",
+          "type": "registry:ui",
+          "target": "@ui/alert-dialog/alert-dialog.tsx"
+        },
+        {
+          "path": "alert-dialog/alert-dialog.styles.ts",
+          "type": "registry:ui",
+          "target": "@ui/alert-dialog/alert-dialog.styles.ts"
+        },
+        {
+          "path": "alert-dialog/index.ts",
+          "type": "registry:ui",
+          "target": "@ui/alert-dialog/index.ts"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "ease-emphasized": "cubic-bezier(0.36, 0, 0.64, 1)"
+        }
+      }
+    },
+    {
+      "name": "autocomplete",
+      "type": "registry:ui",
+      "title": "Autocomplete",
+      "description": "An input that suggests matching options as you type.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "tailwind-variants@^4.1.0",
+        "lucide-react@^1.95.0"
+      ],
+      "registryDependencies": ["@sector23/merge-tv"],
+      "files": [
+        {
+          "path": "autocomplete/autocomplete.tsx",
+          "type": "registry:ui",
+          "target": "@ui/autocomplete/autocomplete.tsx"
+        },
+        {
+          "path": "autocomplete/autocomplete.styles.ts",
+          "type": "registry:ui",
+          "target": "@ui/autocomplete/autocomplete.styles.ts"
+        },
+        {
+          "path": "autocomplete/index.ts",
+          "type": "registry:ui",
+          "target": "@ui/autocomplete/index.ts"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "ease-default": "cubic-bezier(0.9, 0, 0.1, 1)",
+          "ease-emphasized": "cubic-bezier(0.36, 0, 0.64, 1)"
+        }
+      }
+    },
+    {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "description": "A profile picture that falls back to initials if the image is unavailable.",
+      "dependencies": ["@base-ui/react@^1.10.0", "tailwind-variants@^4.1.0"],
+      "registryDependencies": ["@sector23/merge-tv"],
+      "files": [
+        {
+          "path": "avatar/avatar.tsx",
+          "type": "registry:ui",
+          "target": "@ui/avatar/avatar.tsx"
+        },
+        {
+          "path": "avatar/avatar.styles.ts",
+          "type": "registry:ui",
+          "target": "@ui/avatar/avatar.styles.ts"
+        },
+        {
+          "path": "avatar/index.ts",
+          "type": "registry:ui",
+          "target": "@ui/avatar/index.ts"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "ease-default": "cubic-bezier(0.9, 0, 0.1, 1)"
+        }
+      }
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "A clickable element that can perform actions.",
+      "dependencies": ["@base-ui/react@^1.10.0", "tailwind-variants@^4.1.0"],
+      "registryDependencies": ["@sector23/merge-tv"],
+      "files": [
+        {
+          "path": "button/button.tsx",
+          "type": "registry:ui",
+          "target": "@ui/button/button.tsx"
+        },
+        {
+          "path": "button/button.styles.ts",
+          "type": "registry:ui",
+          "target": "@ui/button/button.styles.ts"
+        },
+        {
+          "path": "button/index.ts",
+          "type": "registry:ui",
+          "target": "@ui/button/index.ts"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "ease-default": "cubic-bezier(0.9, 0, 0.1, 1)"
+        }
+      }
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "A control for selecting an option that can be checked or unchecked.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "tailwind-variants@^4.1.0",
+        "lucide-react@^1.95.0"
+      ],
+      "registryDependencies": ["@sector23/merge-tv"],
+      "files": [
+        {
+          "path": "checkbox/checkbox.tsx",
+          "type": "registry:ui",
+          "target": "@ui/checkbox/checkbox.tsx"
+        },
+        {
+          "path": "checkbox/checkbox.styles.ts",
+          "type": "registry:ui",
+          "target": "@ui/checkbox/checkbox.styles.ts"
+        },
+        {
+          "path": "checkbox/index.ts",
+          "type": "registry:ui",
+          "target": "@ui/checkbox/index.ts"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "ease-default": "cubic-bezier(0.9, 0, 0.1, 1)",
+          "ease-emphasized": "cubic-bezier(0.36, 0, 0.64, 1)"
+        }
+      }
+    },
+    {
+      "name": "checkbox-group",
+      "type": "registry:ui",
+      "title": "Checkbox Group",
+      "description": "A group of options where any number can be selected.",
+      "dependencies": ["@base-ui/react@^1.10.0", "tailwind-variants@^4.1.0"],
+      "registryDependencies": ["@sector23/merge-tv"],
+      "files": [
+        {
+          "path": "checkbox-group/checkbox-group.tsx",
+          "type": "registry:ui",
+          "target": "@ui/checkbox-group/checkbox-group.tsx"
+        },
+        {
+          "path": "checkbox-group/checkbox-group.styles.ts",
+          "type": "registry:ui",
+          "target": "@ui/checkbox-group/checkbox-group.styles.ts"
+        },
+        {
+          "path": "checkbox-group/index.ts",
+          "type": "registry:ui",
+          "target": "@ui/checkbox-group/index.ts"
+        }
+      ]
+    },
+    {
+      "name": "collapsible",
+      "type": "registry:ui",
+      "title": "Collapsible",
+      "description": "A section that expands and collapses to show its content.",
+      "dependencies": ["@base-ui/react@^1.10.0", "tailwind-variants@^4.1.0"],
+      "registryDependencies": ["@sector23/merge-tv"],
+      "files": [
+        {
+          "path": "collapsible/collapsible.tsx",
+          "type": "registry:ui",
+          "target": "@ui/collapsible/collapsible.tsx"
+        },
+        {
+          "path": "collapsible/collapsible.styles.ts",
+          "type": "registry:ui",
+          "target": "@ui/collapsible/collapsible.styles.ts"
+        },
+        {
+          "path": "collapsible/index.ts",
+          "type": "registry:ui",
+          "target": "@ui/collapsible/index.ts"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "ease-emphasized": "cubic-bezier(0.36, 0, 0.64, 1)"
+        }
+      }
+    },
+    {
+      "name": "combobox",
+      "type": "registry:ui",
+      "title": "Combobox",
+      "description": "An input that filters a popup list of options.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "tailwind-variants@^4.1.0",
+        "lucide-react@^1.95.0"
+      ],
+      "registryDependencies": ["@sector23/merge-tv"],
+      "files": [
+        {
+          "path": "combobox/combobox.tsx",
+          "type": "registry:ui",
+          "target": "@ui/combobox/combobox.tsx"
+        },
+        {
+          "path": "combobox/combobox.styles.ts",
+          "type": "registry:ui",
+          "target": "@ui/combobox/combobox.styles.ts"
+        },
+        {
+          "path": "combobox/index.ts",
+          "type": "registry:ui",
+          "target": "@ui/combobox/index.ts"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "ease-default": "cubic-bezier(0.9, 0, 0.1, 1)",
+          "ease-emphasized": "cubic-bezier(0.36, 0, 0.64, 1)"
+        }
+      }
+    },
+    {
+      "name": "context-menu",
+      "type": "registry:ui",
+      "title": "Context Menu",
+      "description": "A popup list of actions that opens on right-click or long press on mobile.",
+      "dependencies": ["@base-ui/react@^1.10.0", "tailwind-variants@^4.1.0"],
+      "registryDependencies": ["@sector23/merge-tv"],
+      "files": [
+        {
+          "path": "context-menu/context-menu.tsx",
+          "type": "registry:ui",
+          "target": "@ui/context-menu/context-menu.tsx"
+        },
+        {
+          "path": "context-menu/context-menu.styles.ts",
+          "type": "registry:ui",
+          "target": "@ui/context-menu/context-menu.styles.ts"
+        },
+        {
+          "path": "context-menu/index.ts",
+          "type": "registry:ui",
+          "target": "@ui/context-menu/index.ts"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "ease-default": "cubic-bezier(0.9, 0, 0.1, 1)",
+          "ease-emphasized": "cubic-bezier(0.36, 0, 0.64, 1)"
+        }
+      }
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "A modal window that overlays the page until the user closes it.",
+      "dependencies": ["@base-ui/react@^1.10.0", "tailwind-variants@^4.1.0"],
+      "registryDependencies": ["@sector23/merge-tv"],
+      "files": [
+        {
+          "path": "dialog/dialog.tsx",
+          "type": "registry:ui",
+          "target": "@ui/dialog/dialog.tsx"
+        },
+        {
+          "path": "dialog/dialog.styles.ts",
+          "type": "registry:ui",
+          "target": "@ui/dialog/dialog.styles.ts"
+        },
+        {
+          "path": "dialog/index.ts",
+          "type": "registry:ui",
+          "target": "@ui/dialog/index.ts"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "ease-emphasized": "cubic-bezier(0.36, 0, 0.64, 1)"
+        }
+      }
+    },
+    {
+      "name": "drawer",
+      "type": "registry:ui",
+      "title": "Drawer",
+      "description": "A panel that slides in from the edge of the screen and can be dismissed by swiping.",
+      "dependencies": ["@base-ui/react@^1.10.0", "tailwind-variants@^4.1.0"],
+      "registryDependencies": ["@sector23/merge-tv"],
+      "files": [
+        {
+          "path": "drawer/drawer.tsx",
+          "type": "registry:ui",
+          "target": "@ui/drawer/drawer.tsx"
+        },
+        {
+          "path": "drawer/drawer.styles.ts",
+          "type": "registry:ui",
+          "target": "@ui/drawer/drawer.styles.ts"
+        },
+        {
+          "path": "drawer/index.ts",
+          "type": "registry:ui",
+          "target": "@ui/drawer/index.ts"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "ease-emphasized": "cubic-bezier(0.36, 0, 0.64, 1)"
+        }
+      }
+    },
+    {
+      "name": "field",
+      "type": "registry:ui",
+      "title": "Field",
+      "description": "A form control grouped with its label, description, and validation message.",
+      "dependencies": ["@base-ui/react@^1.10.0", "tailwind-variants@^4.1.0"],
+      "registryDependencies": ["@sector23/merge-tv"],
+      "files": [
+        {
+          "path": "field/field.tsx",
+          "type": "registry:ui",
+          "target": "@ui/field/field.tsx"
+        },
+        {
+          "path": "field/field.styles.ts",
+          "type": "registry:ui",
+          "target": "@ui/field/field.styles.ts"
+        },
+        {
+          "path": "field/index.ts",
+          "type": "registry:ui",
+          "target": "@ui/field/index.ts"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "ease-default": "cubic-bezier(0.9, 0, 0.1, 1)"
+        }
+      }
+    },
+    {
+      "name": "fieldset",
+      "type": "registry:ui",
+      "title": "Fieldset",
+      "description": "A group of related form controls under a shared legend.",
+      "dependencies": ["@base-ui/react@^1.10.0", "tailwind-variants@^4.1.0"],
+      "registryDependencies": ["@sector23/merge-tv"],
+      "files": [
+        {
+          "path": "fieldset/fieldset.tsx",
+          "type": "registry:ui",
+          "target": "@ui/fieldset/fieldset.tsx"
+        },
+        {
+          "path": "fieldset/fieldset.styles.ts",
+          "type": "registry:ui",
+          "target": "@ui/fieldset/fieldset.styles.ts"
+        },
+        {
+          "path": "fieldset/index.ts",
+          "type": "registry:ui",
+          "target": "@ui/fieldset/index.ts"
+        }
+      ]
+    },
+    {
+      "name": "form",
+      "type": "registry:ui",
+      "title": "Form",
+      "description": "A native form that collects fields and reports validation errors.",
+      "dependencies": ["@base-ui/react@^1.10.0", "tailwind-variants@^4.1.0"],
+      "registryDependencies": ["@sector23/merge-tv"],
+      "files": [
+        {
+          "path": "form/form.tsx",
+          "type": "registry:ui",
+          "target": "@ui/form/form.tsx"
+        },
+        {
+          "path": "form/form.styles.ts",
+          "type": "registry:ui",
+          "target": "@ui/form/form.styles.ts"
+        },
+        {
+          "path": "form/index.ts",
+          "type": "registry:ui",
+          "target": "@ui/form/index.ts"
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "A field for entering and editing a single line of text.",
+      "dependencies": ["@base-ui/react@^1.10.0", "tailwind-variants@^4.1.0"],
+      "registryDependencies": ["@sector23/merge-tv"],
+      "files": [
+        {
+          "path": "input/input.tsx",
+          "type": "registry:ui",
+          "target": "@ui/input/input.tsx"
+        },
+        {
+          "path": "input/input.styles.ts",
+          "type": "registry:ui",
+          "target": "@ui/input/input.styles.ts"
+        },
+        {
+          "path": "input/index.ts",
+          "type": "registry:ui",
+          "target": "@ui/input/index.ts"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "ease-default": "cubic-bezier(0.9, 0, 0.1, 1)"
+        }
+      }
+    },
+    {
+      "name": "label",
+      "type": "registry:ui",
+      "title": "Label",
+      "description": "A text element that names a form control.",
+      "dependencies": ["@base-ui/react@^1.10.0", "tailwind-variants@^4.1.0"],
+      "files": [
+        {
+          "path": "label/label.tsx",
+          "type": "registry:ui",
+          "target": "@ui/label/label.tsx"
+        },
+        {
+          "path": "label/label.styles.ts",
+          "type": "registry:ui",
+          "target": "@ui/label/label.styles.ts"
+        },
+        {
+          "path": "label/index.ts",
+          "type": "registry:ui",
+          "target": "@ui/label/index.ts"
+        }
+      ]
+    },
+    {
+      "name": "listbox",
+      "type": "registry:ui",
+      "title": "Listbox",
+      "description": "An always-visible list of options for selecting one or more values.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "tailwind-variants@^4.1.0",
+        "lucide-react@^1.95.0"
+      ],
+      "registryDependencies": ["@sector23/merge-tv"],
+      "files": [
+        {
+          "path": "listbox/listbox.tsx",
+          "type": "registry:ui",
+          "target": "@ui/listbox/listbox.tsx"
+        },
+        {
+          "path": "listbox/listbox.styles.ts",
+          "type": "registry:ui",
+          "target": "@ui/listbox/listbox.styles.ts"
+        },
+        {
+          "path": "listbox/index.ts",
+          "type": "registry:ui",
+          "target": "@ui/listbox/index.ts"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "ease-default": "cubic-bezier(0.9, 0, 0.1, 1)",
+          "ease-emphasized": "cubic-bezier(0.36, 0, 0.64, 1)"
+        }
+      }
+    },
+    {
+      "name": "menu",
+      "type": "registry:ui",
+      "title": "Menu",
+      "description": "A popup list of actions that opens from a trigger.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "tailwind-variants@^4.1.0",
+        "lucide-react@^1.95.0"
+      ],
+      "registryDependencies": ["@sector23/merge-tv"],
+      "files": [
+        {
+          "path": "menu/menu.tsx",
+          "type": "registry:ui",
+          "target": "@ui/menu/menu.tsx"
+        },
+        {
+          "path": "menu/menu.styles.ts",
+          "type": "registry:ui",
+          "target": "@ui/menu/menu.styles.ts"
+        },
+        {
+          "path": "menu/index.ts",
+          "type": "registry:ui",
+          "target": "@ui/menu/index.ts"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "ease-default": "cubic-bezier(0.9, 0, 0.1, 1)",
+          "ease-emphasized": "cubic-bezier(0.36, 0, 0.64, 1)"
+        }
+      }
+    },
+    {
+      "name": "menubar",
+      "type": "registry:ui",
+      "title": "Menubar",
+      "description": "A bar of triggers that each open a menu.",
+      "dependencies": ["@base-ui/react@^1.10.0", "tailwind-variants@^4.1.0"],
+      "registryDependencies": ["@sector23/merge-tv"],
+      "files": [
+        {
+          "path": "menubar/menubar.tsx",
+          "type": "registry:ui",
+          "target": "@ui/menubar/menubar.tsx"
+        },
+        {
+          "path": "menubar/menubar.styles.ts",
+          "type": "registry:ui",
+          "target": "@ui/menubar/menubar.styles.ts"
+        },
+        {
+          "path": "menubar/index.ts",
+          "type": "registry:ui",
+          "target": "@ui/menubar/index.ts"
+        }
+      ]
+    },
+    {
+      "name": "meter",
+      "type": "registry:ui",
+      "title": "Meter",
+      "description": "A bar that shows a numeric value within a range.",
+      "dependencies": ["@base-ui/react@^1.10.0", "tailwind-variants@^4.1.0"],
+      "registryDependencies": ["@sector23/merge-tv"],
+      "files": [
+        {
+          "path": "meter/meter.tsx",
+          "type": "registry:ui",
+          "target": "@ui/meter/meter.tsx"
+        },
+        {
+          "path": "meter/meter.styles.ts",
+          "type": "registry:ui",
+          "target": "@ui/meter/meter.styles.ts"
+        },
+        {
+          "path": "meter/index.ts",
+          "type": "registry:ui",
+          "target": "@ui/meter/index.ts"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "ease-emphasized": "cubic-bezier(0.36, 0, 0.64, 1)"
+        }
+      }
+    },
+    {
+      "name": "navigation-menu",
+      "type": "registry:ui",
+      "title": "Navigation Menu",
+      "description": "A list of links that can open panels of related links.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "tailwind-variants@^4.1.0",
+        "lucide-react@^1.95.0"
+      ],
+      "registryDependencies": ["@sector23/merge-tv"],
+      "files": [
+        {
+          "path": "navigation-menu/navigation-menu.tsx",
+          "type": "registry:ui",
+          "target": "@ui/navigation-menu/navigation-menu.tsx"
+        },
+        {
+          "path": "navigation-menu/navigation-menu.styles.ts",
+          "type": "registry:ui",
+          "target": "@ui/navigation-menu/navigation-menu.styles.ts"
+        },
+        {
+          "path": "navigation-menu/index.ts",
+          "type": "registry:ui",
+          "target": "@ui/navigation-menu/index.ts"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "ease-default": "cubic-bezier(0.9, 0, 0.1, 1)",
+          "ease-emphasized": "cubic-bezier(0.36, 0, 0.64, 1)"
+        }
+      }
+    },
+    {
+      "name": "number-field",
+      "type": "registry:ui",
+      "title": "Number Field",
+      "description": "A field for entering and adjusting a number.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "tailwind-variants@^4.1.0",
+        "lucide-react@^1.95.0"
+      ],
+      "registryDependencies": ["@sector23/merge-tv"],
+      "files": [
+        {
+          "path": "number-field/number-field.tsx",
+          "type": "registry:ui",
+          "target": "@ui/number-field/number-field.tsx"
+        },
+        {
+          "path": "number-field/number-field.styles.ts",
+          "type": "registry:ui",
+          "target": "@ui/number-field/number-field.styles.ts"
+        },
+        {
+          "path": "number-field/index.ts",
+          "type": "registry:ui",
+          "target": "@ui/number-field/index.ts"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "ease-default": "cubic-bezier(0.9, 0, 0.1, 1)"
+        }
+      }
+    },
+    {
+      "name": "otp-field",
+      "type": "registry:ui",
+      "title": "OTP Field",
+      "description": "A field for entering a one-time code, one character at a time.",
+      "dependencies": ["@base-ui/react@^1.10.0", "tailwind-variants@^4.1.0"],
+      "registryDependencies": ["@sector23/merge-tv"],
+      "files": [
+        {
+          "path": "otp-field/otp-field.tsx",
+          "type": "registry:ui",
+          "target": "@ui/otp-field/otp-field.tsx"
+        },
+        {
+          "path": "otp-field/otp-field.styles.ts",
+          "type": "registry:ui",
+          "target": "@ui/otp-field/otp-field.styles.ts"
+        },
+        {
+          "path": "otp-field/index.ts",
+          "type": "registry:ui",
+          "target": "@ui/otp-field/index.ts"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "ease-default": "cubic-bezier(0.9, 0, 0.1, 1)"
+        }
+      }
+    },
+    {
+      "name": "password-field",
+      "type": "registry:ui",
+      "title": "Password Field",
+      "description": "A field for entering a password, with a control to reveal or hide its value.",
+      "dependencies": ["@base-ui/react@^1.10.0", "tailwind-variants@^4.1.0"],
+      "registryDependencies": ["@sector23/merge-tv"],
+      "files": [
+        {
+          "path": "password-field/password-field.tsx",
+          "type": "registry:ui",
+          "target": "@ui/password-field/password-field.tsx"
+        },
+        {
+          "path": "password-field/password-field.styles.ts",
+          "type": "registry:ui",
+          "target": "@ui/password-field/password-field.styles.ts"
+        },
+        {
+          "path": "password-field/index.ts",
+          "type": "registry:ui",
+          "target": "@ui/password-field/index.ts"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "ease-default": "cubic-bezier(0.9, 0, 0.1, 1)",
+          "ease-emphasized": "cubic-bezier(0.36, 0, 0.64, 1)"
+        }
+      }
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "A popup that shows content next to the element that opened it.",
+      "dependencies": ["@base-ui/react@^1.10.0", "tailwind-variants@^4.1.0"],
+      "registryDependencies": ["@sector23/merge-tv"],
+      "files": [
+        {
+          "path": "popover/popover.tsx",
+          "type": "registry:ui",
+          "target": "@ui/popover/popover.tsx"
+        },
+        {
+          "path": "popover/popover.styles.ts",
+          "type": "registry:ui",
+          "target": "@ui/popover/popover.styles.ts"
+        },
+        {
+          "path": "popover/index.ts",
+          "type": "registry:ui",
+          "target": "@ui/popover/index.ts"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "ease-emphasized": "cubic-bezier(0.36, 0, 0.64, 1)"
+        }
+      }
+    },
+    {
+      "name": "preview-card",
+      "type": "registry:ui",
+      "title": "Preview Card",
+      "description": "A popup that shows a preview when a link is hovered or focused.",
+      "dependencies": ["@base-ui/react@^1.10.0", "tailwind-variants@^4.1.0"],
+      "registryDependencies": ["@sector23/merge-tv"],
+      "files": [
+        {
+          "path": "preview-card/preview-card.tsx",
+          "type": "registry:ui",
+          "target": "@ui/preview-card/preview-card.tsx"
+        },
+        {
+          "path": "preview-card/preview-card.styles.ts",
+          "type": "registry:ui",
+          "target": "@ui/preview-card/preview-card.styles.ts"
+        },
+        {
+          "path": "preview-card/index.ts",
+          "type": "registry:ui",
+          "target": "@ui/preview-card/index.ts"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "ease-default": "cubic-bezier(0.9, 0, 0.1, 1)",
+          "ease-emphasized": "cubic-bezier(0.36, 0, 0.64, 1)"
+        }
+      }
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "title": "Progress",
+      "description": "A bar that shows the status of a task that takes a long time.",
+      "dependencies": ["@base-ui/react@^1.10.0", "tailwind-variants@^4.1.0"],
+      "registryDependencies": ["@sector23/merge-tv"],
+      "files": [
+        {
+          "path": "progress/progress.tsx",
+          "type": "registry:ui",
+          "target": "@ui/progress/progress.tsx"
+        },
+        {
+          "path": "progress/progress.styles.ts",
+          "type": "registry:ui",
+          "target": "@ui/progress/progress.styles.ts"
+        },
+        {
+          "path": "progress/index.ts",
+          "type": "registry:ui",
+          "target": "@ui/progress/index.ts"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "ease-emphasized": "cubic-bezier(0.36, 0, 0.64, 1)"
+        }
+      }
+    },
+    {
+      "name": "radio-group",
+      "type": "registry:ui",
+      "title": "Radio Group",
+      "description": "A group of options where only one can be selected.",
+      "dependencies": ["@base-ui/react@^1.10.0", "tailwind-variants@^4.1.0"],
+      "registryDependencies": ["@sector23/merge-tv"],
+      "files": [
+        {
+          "path": "radio-group/radio-group.tsx",
+          "type": "registry:ui",
+          "target": "@ui/radio-group/radio-group.tsx"
+        },
+        {
+          "path": "radio-group/radio-group.styles.ts",
+          "type": "registry:ui",
+          "target": "@ui/radio-group/radio-group.styles.ts"
+        },
+        {
+          "path": "radio-group/index.ts",
+          "type": "registry:ui",
+          "target": "@ui/radio-group/index.ts"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "ease-default": "cubic-bezier(0.9, 0, 0.1, 1)",
+          "ease-emphasized": "cubic-bezier(0.36, 0, 0.64, 1)"
+        }
+      }
+    },
+    {
+      "name": "scroll-area",
+      "type": "registry:ui",
+      "title": "Scroll Area",
+      "description": "A container that scrolls overflowing content with custom scrollbars.",
+      "dependencies": ["@base-ui/react@^1.10.0", "tailwind-variants@^4.1.0"],
+      "registryDependencies": ["@sector23/merge-tv"],
+      "files": [
+        {
+          "path": "scroll-area/scroll-area.tsx",
+          "type": "registry:ui",
+          "target": "@ui/scroll-area/scroll-area.tsx"
+        },
+        {
+          "path": "scroll-area/scroll-area.styles.ts",
+          "type": "registry:ui",
+          "target": "@ui/scroll-area/scroll-area.styles.ts"
+        },
+        {
+          "path": "scroll-area/index.ts",
+          "type": "registry:ui",
+          "target": "@ui/scroll-area/index.ts"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "ease-default": "cubic-bezier(0.9, 0, 0.1, 1)"
+        }
+      }
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "A popup list of options for choosing a value.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "tailwind-variants@^4.1.0",
+        "lucide-react@^1.95.0"
+      ],
+      "registryDependencies": ["@sector23/merge-tv"],
+      "files": [
+        {
+          "path": "select/select.tsx",
+          "type": "registry:ui",
+          "target": "@ui/select/select.tsx"
+        },
+        {
+          "path": "select/select.styles.ts",
+          "type": "registry:ui",
+          "target": "@ui/select/select.styles.ts"
+        },
+        {
+          "path": "select/index.ts",
+          "type": "registry:ui",
+          "target": "@ui/select/index.ts"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "ease-default": "cubic-bezier(0.9, 0, 0.1, 1)",
+          "ease-emphasized": "cubic-bezier(0.36, 0, 0.64, 1)"
+        }
+      }
+    },
+    {
+      "name": "separator",
+      "type": "registry:ui",
+      "title": "Separator",
+      "description": "A line that separates groups of content.",
+      "dependencies": ["@base-ui/react@^1.10.0", "tailwind-variants@^4.1.0"],
+      "registryDependencies": ["@sector23/merge-tv"],
+      "files": [
+        {
+          "path": "separator/separator.tsx",
+          "type": "registry:ui",
+          "target": "@ui/separator/separator.tsx"
+        },
+        {
+          "path": "separator/separator.styles.ts",
+          "type": "registry:ui",
+          "target": "@ui/separator/separator.styles.ts"
+        },
+        {
+          "path": "separator/index.ts",
+          "type": "registry:ui",
+          "target": "@ui/separator/index.ts"
+        }
+      ]
+    },
+    {
+      "name": "slider",
+      "type": "registry:ui",
+      "title": "Slider",
+      "description": "A control for selecting a value within a range.",
+      "dependencies": ["@base-ui/react@^1.10.0", "tailwind-variants@^4.1.0"],
+      "registryDependencies": ["@sector23/merge-tv"],
+      "files": [
+        {
+          "path": "slider/slider.tsx",
+          "type": "registry:ui",
+          "target": "@ui/slider/slider.tsx"
+        },
+        {
+          "path": "slider/slider.styles.ts",
+          "type": "registry:ui",
+          "target": "@ui/slider/slider.styles.ts"
+        },
+        {
+          "path": "slider/index.ts",
+          "type": "registry:ui",
+          "target": "@ui/slider/index.ts"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "ease-default": "cubic-bezier(0.9, 0, 0.1, 1)"
+        }
+      }
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "A control that toggles a setting between on and off.",
+      "dependencies": ["@base-ui/react@^1.10.0", "tailwind-variants@^4.1.0"],
+      "registryDependencies": ["@sector23/merge-tv"],
+      "files": [
+        {
+          "path": "switch/switch.tsx",
+          "type": "registry:ui",
+          "target": "@ui/switch/switch.tsx"
+        },
+        {
+          "path": "switch/switch.styles.ts",
+          "type": "registry:ui",
+          "target": "@ui/switch/switch.styles.ts"
+        },
+        {
+          "path": "switch/index.ts",
+          "type": "registry:ui",
+          "target": "@ui/switch/index.ts"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "ease-default": "cubic-bezier(0.9, 0, 0.1, 1)",
+          "ease-emphasized": "cubic-bezier(0.36, 0, 0.64, 1)"
+        }
+      }
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "A set of panels where one is shown at a time.",
+      "dependencies": ["@base-ui/react@^1.10.0", "tailwind-variants@^4.1.0"],
+      "registryDependencies": ["@sector23/merge-tv"],
+      "files": [
+        {
+          "path": "tabs/tabs.tsx",
+          "type": "registry:ui",
+          "target": "@ui/tabs/tabs.tsx"
+        },
+        {
+          "path": "tabs/tabs.styles.ts",
+          "type": "registry:ui",
+          "target": "@ui/tabs/tabs.styles.ts"
+        },
+        {
+          "path": "tabs/index.ts",
+          "type": "registry:ui",
+          "target": "@ui/tabs/index.ts"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "ease-default": "cubic-bezier(0.9, 0, 0.1, 1)",
+          "ease-emphasized": "cubic-bezier(0.36, 0, 0.64, 1)"
+        }
+      }
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "Toast",
+      "description": "A brief notification that appears to share status or confirm an action.",
+      "dependencies": ["@base-ui/react@^1.10.0", "tailwind-variants@^4.1.0"],
+      "registryDependencies": ["@sector23/merge-tv"],
+      "files": [
+        {
+          "path": "toast/toast.tsx",
+          "type": "registry:ui",
+          "target": "@ui/toast/toast.tsx"
+        },
+        {
+          "path": "toast/toast.styles.ts",
+          "type": "registry:ui",
+          "target": "@ui/toast/toast.styles.ts"
+        },
+        {
+          "path": "toast/index.ts",
+          "type": "registry:ui",
+          "target": "@ui/toast/index.ts"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "ease-default": "cubic-bezier(0.9, 0, 0.1, 1)",
+          "ease-emphasized": "cubic-bezier(0.36, 0, 0.64, 1)"
+        }
+      }
+    },
+    {
+      "name": "toggle",
+      "type": "registry:ui",
+      "title": "Toggle",
+      "description": "A button that stays pressed or unpressed.",
+      "dependencies": ["@base-ui/react@^1.10.0", "tailwind-variants@^4.1.0"],
+      "registryDependencies": ["@sector23/merge-tv"],
+      "files": [
+        {
+          "path": "toggle/toggle.tsx",
+          "type": "registry:ui",
+          "target": "@ui/toggle/toggle.tsx"
+        },
+        {
+          "path": "toggle/toggle.styles.ts",
+          "type": "registry:ui",
+          "target": "@ui/toggle/toggle.styles.ts"
+        },
+        {
+          "path": "toggle/index.ts",
+          "type": "registry:ui",
+          "target": "@ui/toggle/index.ts"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "ease-default": "cubic-bezier(0.9, 0, 0.1, 1)"
+        }
+      }
+    },
+    {
+      "name": "toggle-group",
+      "type": "registry:ui",
+      "title": "Toggle Group",
+      "description": "A group of buttons that stay pressed or unpressed.",
+      "dependencies": ["@base-ui/react@^1.10.0", "tailwind-variants@^4.1.0"],
+      "registryDependencies": ["@sector23/merge-tv"],
+      "files": [
+        {
+          "path": "toggle-group/toggle-group.tsx",
+          "type": "registry:ui",
+          "target": "@ui/toggle-group/toggle-group.tsx"
+        },
+        {
+          "path": "toggle-group/toggle-group.styles.ts",
+          "type": "registry:ui",
+          "target": "@ui/toggle-group/toggle-group.styles.ts"
+        },
+        {
+          "path": "toggle-group/index.ts",
+          "type": "registry:ui",
+          "target": "@ui/toggle-group/index.ts"
+        }
+      ]
+    },
+    {
+      "name": "toolbar",
+      "type": "registry:ui",
+      "title": "Toolbar",
+      "description": "A group of controls for related actions.",
+      "dependencies": ["@base-ui/react@^1.10.0", "tailwind-variants@^4.1.0"],
+      "registryDependencies": ["@sector23/merge-tv"],
+      "files": [
+        {
+          "path": "toolbar/toolbar.tsx",
+          "type": "registry:ui",
+          "target": "@ui/toolbar/toolbar.tsx"
+        },
+        {
+          "path": "toolbar/toolbar.styles.ts",
+          "type": "registry:ui",
+          "target": "@ui/toolbar/toolbar.styles.ts"
+        },
+        {
+          "path": "toolbar/index.ts",
+          "type": "registry:ui",
+          "target": "@ui/toolbar/index.ts"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "ease-default": "cubic-bezier(0.9, 0, 0.1, 1)"
+        }
+      }
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "A popup that shows a short hint when an element is hovered or focused.",
+      "dependencies": ["@base-ui/react@^1.10.0", "tailwind-variants@^4.1.0"],
+      "registryDependencies": ["@sector23/merge-tv"],
+      "files": [
+        {
+          "path": "tooltip/tooltip.tsx",
+          "type": "registry:ui",
+          "target": "@ui/tooltip/tooltip.tsx"
+        },
+        {
+          "path": "tooltip/tooltip.styles.ts",
+          "type": "registry:ui",
+          "target": "@ui/tooltip/tooltip.styles.ts"
+        },
+        {
+          "path": "tooltip/index.ts",
+          "type": "registry:ui",
+          "target": "@ui/tooltip/index.ts"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "ease-emphasized": "cubic-bezier(0.36, 0, 0.64, 1)"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "fieldset",
+  "title": "Fieldset",
+  "description": "A group of related form controls under a shared legend.",
+  "dependencies": [
+    "@base-ui/react@^1.10.0",
+    "tailwind-variants@^4.1.0"
+  ],
+  "registryDependencies": [
+    "@sector23/merge-tv"
+  ],
+  "files": [
+    {
+      "path": "registry/sector23/ui/fieldset/fieldset.tsx",
+      "content": "\"use client\";\n\nimport { Fieldset as BaseFieldset } from \"@base-ui/react\";\nimport { createContext, useContext } from \"react\";\n\nimport { mergeClassName } from \"@/lib/merge-tv\";\n\nimport type { FieldsetVariantProps } from \"./fieldset.styles\";\n\nimport { fieldset } from \"./fieldset.styles\";\n\ntype FieldsetContext = FieldsetVariantProps;\n\nconst FieldsetContext = createContext<FieldsetContext>({\n  outline: false,\n});\n\nfunction useFieldset() {\n  return useContext(FieldsetContext);\n}\n\ntype FieldsetProps = BaseFieldset.Root.Props & FieldsetVariantProps;\n\nfunction Fieldset({ outline, className, children, ...props }: FieldsetProps) {\n  return (\n    <FieldsetContext.Provider value={{ outline }}>\n      <BaseFieldset.Root\n        data-slot=\"fieldset\"\n        className={mergeClassName(fieldset({ outline }).root(), className)}\n        {...props}\n      >\n        {children}\n      </BaseFieldset.Root>\n    </FieldsetContext.Provider>\n  );\n}\n\ntype FieldsetLegendProps = BaseFieldset.Legend.Props;\n\nfunction FieldsetLegend({ className, ...props }: FieldsetLegendProps) {\n  const { outline } = useFieldset();\n\n  return (\n    <BaseFieldset.Legend\n      data-slot=\"fieldset-legend\"\n      className={mergeClassName(fieldset({ outline }).legend(), className)}\n      {...props}\n    />\n  );\n}\n\nexport { Fieldset, FieldsetLegend };\n",
+      "type": "registry:ui",
+      "target": "@ui/fieldset/fieldset.tsx"
+    },
+    {
+      "path": "registry/sector23/ui/fieldset/fieldset.styles.ts",
+      "content": "import type { VariantProps } from \"tailwind-variants\";\n\nimport { tv } from \"tailwind-variants\";\n\nconst fieldset = tv({\n  slots: {\n    root: \"flex flex-col gap-1.5\",\n    legend: \"text-base leading-tight font-medium text-foreground\",\n  },\n  variants: {\n    outline: {\n      false: {},\n      true: {\n        root: \"rounded-lg border border-border p-4 shadow-sm\",\n        legend: \"[text-box:trim-start_cap_alphabetic]\",\n      },\n    },\n  },\n  defaultVariants: {\n    outline: false,\n  },\n});\n\ntype FieldsetVariantProps = VariantProps<typeof fieldset>;\n\nexport { fieldset };\nexport type { FieldsetVariantProps };\n",
+      "type": "registry:ui",
+      "target": "@ui/fieldset/fieldset.styles.ts"
+    },
+    {
+      "path": "registry/sector23/ui/fieldset/index.ts",
+      "content": "export { Fieldset, FieldsetLegend } from \"./fieldset\";\n",
+      "type": "registry:ui",
+      "target": "@ui/fieldset/index.ts"
+    }
+  ],
+  "type": "registry:ui"
+}
