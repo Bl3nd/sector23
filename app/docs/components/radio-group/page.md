@@ -13,6 +13,12 @@ A group of options where only one can be selected.
 
 ## Installation
 
+{% callout %}
+Complete [Get started](/docs/getting-started) and set up your project before installing this component.
+{% /callout %}
+
+{% install name="radio-group" /%}
+
 ## Usage
 
 ```tsx

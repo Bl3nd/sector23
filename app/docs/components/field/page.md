@@ -13,6 +13,12 @@ A form control grouped with its label, description, and validation message.
 
 ## Installation
 
+{% callout %}
+Complete [Get started](/docs/getting-started) and set up your project before installing this component.
+{% /callout %}
+
+{% install name="field" /%}
+
 ## Usage
 
 ```tsx

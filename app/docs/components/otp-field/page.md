@@ -13,6 +13,12 @@ A field for entering a one-time code, one character at a time.
 
 ## Installation
 
+{% callout %}
+Complete [Get started](/docs/getting-started) and set up your project before installing this component.
+{% /callout %}
+
+{% install name="otp-field" /%}
+
 ## Usage
 
 ```tsx

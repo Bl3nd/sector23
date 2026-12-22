@@ -13,6 +13,12 @@ A text element that names a form control.
 
 ## Installation
 
+{% callout %}
+Complete [Get started](/docs/getting-started) and set up your project before installing this component.
+{% /callout %}
+
+{% install name="label" /%}
+
 ## Usage
 
 _Preferred usage_: Instead of the `Label` component, prefer to use `Field` and its `FieldLabel` for form controls to gain accessible labelling and validation.

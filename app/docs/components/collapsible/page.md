@@ -13,6 +13,12 @@ A section that expands and collapses to show its content.
 
 ## Installation
 
+{% callout %}
+Complete [Get started](/docs/getting-started) and set up your project before installing this component.
+{% /callout %}
+
+{% install name="collapsible" /%}
+
 ## Usage
 
 ```tsx

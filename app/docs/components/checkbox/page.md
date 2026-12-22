@@ -13,6 +13,12 @@ A control for selecting an option that can be checked or unchecked.
 
 ## Installation
 
+{% callout %}
+Complete [Get started](/docs/getting-started) and set up your project before installing this component.
+{% /callout %}
+
+{% install name="checkbox" /%}
+
 ## Usage
 
 ```tsx

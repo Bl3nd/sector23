@@ -13,6 +13,12 @@ A field for entering and adjusting a number.
 
 ## Installation
 
+{% callout %}
+Complete [Get started](/docs/getting-started) and set up your project before installing this component.
+{% /callout %}
+
+{% install name="number-field" /%}
+
 ## Usage
 
 ```tsx

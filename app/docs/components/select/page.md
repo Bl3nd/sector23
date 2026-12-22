@@ -13,6 +13,12 @@ A popup list of options for choosing a value.
 
 ## Installation
 
+{% callout %}
+Complete [Get started](/docs/getting-started) and set up your project before installing this component.
+{% /callout %}
+
+{% install name="select" /%}
+
 ## Usage
 
 ```tsx

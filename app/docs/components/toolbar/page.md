@@ -13,6 +13,12 @@ A group of controls for related actions.
 
 ## Installation
 
+{% callout %}
+Complete [Get started](/docs/getting-started) and set up your project before installing this component.
+{% /callout %}
+
+{% install name="toolbar" /%}
+
 ## Usage
 
 ```tsx

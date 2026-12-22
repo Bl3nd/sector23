@@ -13,6 +13,12 @@ A control that toggles a setting between on and off.
 
 ## Installation
 
+{% callout %}
+Complete [Get started](/docs/getting-started) and set up your project before installing this component.
+{% /callout %}
+
+{% install name="switch" /%}
+
 ## Usage
 
 ```tsx

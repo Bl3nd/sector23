@@ -13,6 +13,12 @@ A modal that requires the user to confirm or cancel before continuing.
 
 ## Installation
 
+{% callout %}
+Complete [Get started](/docs/getting-started) and set up your project before installing this component.
+{% /callout %}
+
+{% install name="alert-dialog" /%}
+
 ## Usage
 
 ```tsx

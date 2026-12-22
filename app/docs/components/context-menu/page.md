@@ -13,6 +13,12 @@ A popup list of actions that opens on right-click or long press on mobile.
 
 ## Installation
 
+{% callout %}
+Complete [Get started](/docs/getting-started) and set up your project before installing this component.
+{% /callout %}
+
+{% install name="context-menu" /%}
+
 ## Usage
 
 ```tsx

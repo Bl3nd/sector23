@@ -13,6 +13,12 @@ A popup that shows content next to the element that opened it.
 
 ## Installation
 
+{% callout %}
+Complete [Get started](/docs/getting-started) and set up your project before installing this component.
+{% /callout %}
+
+{% install name="popover" /%}
+
 ## Usage
 
 ```tsx

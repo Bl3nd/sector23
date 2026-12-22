@@ -13,6 +13,12 @@ A group of related form controls under a shared legend.
 
 ## Installation
 
+{% callout %}
+Complete [Get started](/docs/getting-started) and set up your project before installing this component.
+{% /callout %}
+
+{% install name="fieldset" /%}
+
 ## Usage
 
 ```tsx

@@ -13,6 +13,12 @@ An input that suggests matching options as you type.
 
 ## Installation
 
+{% callout %}
+Complete [Get started](/docs/getting-started) and set up your project before installing this component.
+{% /callout %}
+
+{% install name="autocomplete" /%}
+
 ## Usage
 
 ```tsx

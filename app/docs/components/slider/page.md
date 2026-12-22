@@ -13,6 +13,12 @@ A control for selecting a value within a range.
 
 ## Installation
 
+{% callout %}
+Complete [Get started](/docs/getting-started) and set up your project before installing this component.
+{% /callout %}
+
+{% install name="slider" /%}
+
 ## Usage
 
 ```tsx

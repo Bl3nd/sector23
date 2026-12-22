@@ -13,6 +13,12 @@ A group of options where any number can be selected.
 
 ## Installation
 
+{% callout %}
+Complete [Get started](/docs/getting-started) and set up your project before installing this component.
+{% /callout %}
+
+{% install name="checkbox-group" /%}
+
 ## Usage
 
 ```tsx

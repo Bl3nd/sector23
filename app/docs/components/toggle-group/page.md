@@ -13,6 +13,12 @@ A group of buttons that stay pressed or unpressed.
 
 ## Installation
 
+{% callout %}
+Complete [Get started](/docs/getting-started) and set up your project before installing this component.
+{% /callout %}
+
+{% install name="toggle-group" /%}
+
 ## Usage
 
 ```tsx

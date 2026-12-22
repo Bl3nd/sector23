@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { CopyButton } from "@/app/docs/_components/copy-button";
+import { PackageManagerCommand } from "@/app/components/package-manager-command";
 import { button } from "@/registry/sector23/ui/button/button.styles";
 
 import { SectorMark } from "./sector-mark";
@@ -31,12 +31,7 @@ export function Hero({ componentCount }: HeroProps) {
             See the components
           </Link>
         </div>
-        <div className="mt-8 flex w-fit max-w-full items-center gap-2 rounded-md border border-border bg-muted/50 py-1 ps-3 pe-1">
-          <code className="overflow-x-auto py-1 font-mono text-xs whitespace-nowrap sm:text-sm">
-            {INSTALL_COMMAND}
-          </code>
-          <CopyButton code={INSTALL_COMMAND} className="shrink-0" />
-        </div>
+        <PackageManagerCommand command={INSTALL_COMMAND} className="mt-8 mb-0 w-full max-w-lg" />
       </div>
       <SectorMark className="hidden overflow-visible md:block md:w-56 lg:w-80 xl:w-96" />
     </section>

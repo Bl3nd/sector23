@@ -13,6 +13,12 @@ A bar that shows a numeric value within a range.
 
 ## Installation
 
+{% callout %}
+Complete [Get started](/docs/getting-started) and set up your project before installing this component.
+{% /callout %}
+
+{% install name="meter" /%}
+
 ## Usage
 
 ```tsx

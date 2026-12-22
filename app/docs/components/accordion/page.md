@@ -13,6 +13,12 @@ A stack of sections that expand and collapse to show their content.
 
 ## Installation
 
+{% callout %}
+Complete [Get started](/docs/getting-started) and set up your project before installing this component.
+{% /callout %}
+
+{% install name="accordion" /%}
+
 ## Usage
 
 ```tsx

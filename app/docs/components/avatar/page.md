@@ -13,6 +13,12 @@ A profile picture that falls back to initials if the image is unavailable.
 
 ## Installation
 
+{% callout %}
+Complete [Get started](/docs/getting-started) and set up your project before installing this component.
+{% /callout %}
+
+{% install name="avatar" /%}
+
 ## Usage
 
 ```tsx

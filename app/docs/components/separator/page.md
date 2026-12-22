@@ -13,6 +13,12 @@ A line that separates groups of content.
 
 ## Installation
 
+{% callout %}
+Complete [Get started](/docs/getting-started) and set up your project before installing this component.
+{% /callout %}
+
+{% install name="separator" /%}
+
 ## Usage
 
 ```tsx

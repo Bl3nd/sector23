@@ -13,6 +13,12 @@ A list of links that can open panels of related links.
 
 ## Installation
 
+{% callout %}
+Complete [Get started](/docs/getting-started) and set up your project before installing this component.
+{% /callout %}
+
+{% install name="navigation-menu" /%}
+
 ## Usage
 
 ```tsx

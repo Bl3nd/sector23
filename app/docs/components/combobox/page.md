@@ -13,6 +13,12 @@ An input that filters a popup list of options.
 
 ## Installation
 
+{% callout %}
+Complete [Get started](/docs/getting-started) and set up your project before installing this component.
+{% /callout %}
+
+{% install name="combobox" /%}
+
 ## Usage
 
 ```tsx

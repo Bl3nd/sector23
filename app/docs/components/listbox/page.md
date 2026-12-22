@@ -13,6 +13,12 @@ An always-visible list of options for selecting one or more values.
 
 ## Installation
 
+{% callout %}
+Complete [Get started](/docs/getting-started) and set up your project before installing this component.
+{% /callout %}
+
+{% install name="listbox" /%}
+
 ## Usage
 
 ```tsx

@@ -13,6 +13,12 @@ A popup that shows a preview when a link is hovered or focused.
 
 ## Installation
 
+{% callout %}
+Complete [Get started](/docs/getting-started) and set up your project before installing this component.
+{% /callout %}
+
+{% install name="preview-card" /%}
+
 ## Usage
 
 ```tsx

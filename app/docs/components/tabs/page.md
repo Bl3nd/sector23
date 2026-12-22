@@ -13,6 +13,12 @@ A set of panels where one is shown at a time.
 
 ## Installation
 
+{% callout %}
+Complete [Get started](/docs/getting-started) and set up your project before installing this component.
+{% /callout %}
+
+{% install name="tabs" /%}
+
 ## Usage
 
 ```tsx

@@ -13,6 +13,12 @@ A popup that shows a short hint when an element is hovered or focused.
 
 ## Installation
 
+{% callout %}
+Complete [Get started](/docs/getting-started) and set up your project before installing this component.
+{% /callout %}
+
+{% install name="tooltip" /%}
+
 ## Usage
 
 ```tsx

@@ -13,6 +13,12 @@ A modal window that overlays the page until the user closes it.
 
 ## Installation
 
+{% callout %}
+Complete [Get started](/docs/getting-started) and set up your project before installing this component.
+{% /callout %}
+
+{% install name="dialog" /%}
+
 ## Usage
 
 ```tsx

@@ -13,6 +13,12 @@ A brief notification that appears to share status or confirm an action.
 
 ## Installation
 
+{% callout %}
+Complete [Get started](/docs/getting-started) and set up your project before installing this component.
+{% /callout %}
+
+{% install name="toast" /%}
+
 ## Usage
 
 ### Stacked usage

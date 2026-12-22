@@ -13,6 +13,12 @@ A field for entering a password, with a control to reveal or hide its value.
 
 ## Installation
 
+{% callout %}
+Complete [Get started](/docs/getting-started) and set up your project before installing this component.
+{% /callout %}
+
+{% install name="password-field" /%}
+
 ## Usage
 
 ```tsx
