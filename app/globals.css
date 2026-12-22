@@ -177,6 +177,34 @@
   --ease-emphasized: cubic-bezier(0.36, 0, 0.64, 1);
 }
 
+@keyframes sector-slide {
+  from {
+    opacity: 0;
+    translate: var(--slide-from);
+  }
+}
+
+/* Drifts in along the diagonal cut of the logo mark. Driven by `ScrollReveal`. */
+@keyframes reveal {
+  from {
+    opacity: 0;
+    translate: -1.5rem 0.93rem;
+  }
+  60% {
+    opacity: 1;
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  [data-reveal="waiting"] {
+    opacity: 0;
+  }
+
+  [data-reveal="shown"] {
+    animation: reveal 1s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+}
+
 @layer base {
   body {
     @apply relative bg-background text-foreground;
