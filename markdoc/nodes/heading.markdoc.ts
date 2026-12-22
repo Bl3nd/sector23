@@ -34,13 +34,13 @@ export const heading = {
         className += "text-4xl font-bold";
         break;
       case 2:
-        className += "text-2xl font-semibold my-2";
+        className += "text-2xl font-semibold mt-6 mb-1";
         break;
       case 3:
-        className += "text-xl font-semibold my-2";
+        className += "text-xl font-semibold mt-3 mb-1";
         break;
       case 4:
-        className += "text-base font-medium my-2";
+        className += "text-base font-medium mt-2 mb-1";
     }
 
     return new Tag(`h${node.attributes["level"]}`, { ...attributes, className, id }, children);
